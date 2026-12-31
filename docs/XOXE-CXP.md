@@ -103,3 +103,33 @@ The host inserts returned HTML/SVG and CSS into its output document. Browser inp
 - No real 3D mesh renderer. Current 3D effects use CSS transforms and shadows.
 - No physical material simulation. Material names select visual CSS treatments.
 - Generated markup tests do not replace visual browser testing across browsers and devices.
+
+
+## Real 3D geometry and physically based materials
+
+XOXE CXP supports self-closing `<mesh />` declarations inside a section-owned block:
+
+```text
+<xoxe>
+  section = cxp
+  <mesh
+    id="axt-mark"
+    text="AXT"
+    font="axt-display"
+    size="1.25"
+    depth="0.3"
+    bevel="0.035"
+    material="metal"
+    color="#08FFC8"
+    roughness="0.22"
+    metalness="0.95"
+    rotation="0, -12, 0"
+  />
+</xoxe>
+```
+
+The compiler exposes validated descriptors as `compiled.meshes`. A host-provided Three.js Font and Three.js namespace are passed to `createXOXE3D(THREE, font, descriptor)` to create a real extruded glyph mesh. `mountXOXE3D(container, THREE, font, descriptor)` additionally creates a lit WebGL scene, handles container resizing, and returns a `dispose()` method for cleanup.
+
+PBR presets include standard, metal, glass, stone, wood, ceramic, fabric and liquid. They use `MeshPhysicalMaterial` properties including roughness, metalness, transmission, thickness, IOR, clearcoat and sheen. Optional host-provided texture maps are supported. For convincing glass/liquid reflections, provide an environment map and configure the WebGL renderer for transmission.
+
+Three.js is intentionally injected by the host instead of being bundled as a mandatory dependency. The host also loads the font and any textures. This is physically based rendering, not a physics simulation of material deformation or fluid motion.
