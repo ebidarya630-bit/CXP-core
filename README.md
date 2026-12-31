@@ -29,6 +29,21 @@ A CORE source requests an entry by its declared name:
 
 The CORE host supplies one or more COXTEX search roots. The resolver searches for `txt.xtcr` entries, reads their `name` declarations, and returns the matching text.
 
+## XOXE text styling
+
+XOXE is the optional text styling language for CXP. Enable it from CORE with:
+
+```xml
+<core>
+  import xoxe cxp
+  import html txt
+</core>
+```
+
+XOXE defines typography, sizing, stretch, symbols and numeric formatting, solid and gradient colors, and material styles such as liquid, metallic, wood, glass, stone, paper, fabric, and glow. Plain COXTEX text remains valid without the XOXE import.
+
+See [XOXE-CXP.md](docs/XOXE-CXP.md) for the initial language design. The current CORE integration recognizes the opt-in switch; a complete XOXE parser and visual renderer are not yet implemented.
+
 ## Resolution rules
 
 1. Only files named `txt.xtcr` are COXTEX entries.
