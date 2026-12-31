@@ -1,52 +1,47 @@
 # CXP-Core
 
-**CXP (CORE X Progress)** is the progress-reporting specification for the AXT CORE ecosystem.
+CXP is the named-text content exchange layer for the AXT CORE ecosystem. It defines how CORE requests text content stored in COXTEX entries and how those entries are identified and resolved.
 
-CXP gives CORE tools and packages a consistent way to report real work in progress, such as discovering COXTEX content, loading source files, parsing content, and resolving imports.
+CXP is **not** a progress display or progress-reporting system.
 
-> **Project status:** Specification-first foundation. This repository currently defines the CXP contract and COXTEX integration conventions. A native executable runtime adapter must be implemented against the actual CORE runtime once its parser/runtime interfaces are available.
+## COXTEX entry format
 
-## Goals
+Every content entry is stored in a file named `txt.xtcr`. Its first non-empty, non-comment line declares its public name:
 
-- Report measurable progress, not decorative or time-based percentages.
-- Use one consistent progress model across CORE and its packages.
-- Support named operations and stages.
-- Report completion and failure clearly.
-- Allow packages such as COXTEX to publish progress events without owning the progress UI.
+```text
+name = html txt
 
-## Core concepts
+Welcome to my website!
+# This is a comment and is not part of the imported content.
+```
 
-- **Operation:** One user-visible action, such as importing COXTEX content.
-- **Stage:** A measurable part of an operation, such as discovery, loading, parsing, or resolving.
-- **Progress:** Completed work divided by known total work.
-- **Status:** The operation state: pending, running, completed, or failed.
+The public name is independent of the physical filename and directory. Different directories can contain different `txt.xtcr` files.
 
-## Progress rules
+## CORE import
 
-1. Show a percentage only when a meaningful total is known.
-2. Calculate it from completed work, not elapsed time.
-3. Do not invent progress by advancing a timer.
-4. Mark an operation as 100% only after it has actually completed.
-5. If the total is unknown, show an indeterminate loading state instead of a fabricated percentage.
-6. If an operation fails, report the failure state and do not leave the UI pretending it is still loading.
+A CORE source requests an entry by its declared name:
 
-## COXTEX integration
+```xml
+<core>
+  import html txt
+</core>
+```
 
-COXTEX can report progress for its real import pipeline:
+The CORE host supplies one or more COXTEX search roots. The resolver searches for `txt.xtcr` entries, reads their `name` declarations, and returns the matching text.
 
-1. Discover the requested COXTEX content by its declared name.
-2. Load the matching txt.xtcr source file.
-3. Parse the content and its # comments.
-4. Resolve the import into the requesting CORE file.
-5. Mark the import complete.
+## Resolution rules
 
-These are event descriptions, not fixed percentage allocations. CXP must use measured work counts when available; otherwise it should show an indeterminate state until a measurable total is known.
-
-See SPEC.md and docs/COXTEX.md.
+1. Only files named `txt.xtcr` are COXTEX entries.
+2. The declaration is written as `name = <content name>`.
+3. Names are matched exactly after trimming surrounding whitespace.
+4. Lines beginning with `#` are comments and are excluded from returned content.
+5. A missing name is an error.
+6. If more than one entry has the same name across the supplied roots, resolution is ambiguous and must fail.
+7. Search is limited to the roots explicitly supplied by the host.
 
 ## Repository layout
 
-~~~text
+```text
 CXP-core/
 ├── README.md
 ├── SPEC.md
@@ -58,11 +53,9 @@ CXP-core/
         │   └── txt.xtcr
         └── footer/
             └── txt.xtcr
-~~~
+```
 
-## Compatibility
-
-CXP is intended for AXT CORE. The exact native CORE declarations and runtime hooks will be finalized against the CORE language implementation, rather than guessed in this repository.
+The executable resolver is integrated into the CORE repository. This repository owns the CXP/COXTEX format contract and examples.
 
 ## License
 
