@@ -1113,10 +1113,10 @@ AXT CORE
 
 در نسخه فعلی، قابلیت‌های پیاده‌سازی‌شده در CORE با مجموعه آزمون خودکار بررسی می‌شوند. آخرین اجرای موفق GitHub Actions برای commit زیر ثبت شده است:
 
-c0c8c49deb92c72c6b27e5595f58d6f60cf8835a
+b6d441a2d3aa528c2406eb910afe8d40bf6f779b
 
 نتیجه همان اجرا:
-۴۸ آزمون موفق
+۵۶ آزمون موفق
 ۰ آزمون ناموفق
 
 موضوع‌های پوشش‌داده‌شده در آزمون‌ها:
@@ -1217,6 +1217,11 @@ const compiled = compileXOXE(source, {
 </xoxe>
 
 در این مثال هر دو متن وزن ۷۰۰ را از بلوک می‌گیرند، اما متن دوم اندازه و رنگ مستقل خود را دارد.
+
+
+۳۳.۶. اصلاح رفتار ارث‌بری تنظیمات
+
+در بررسی آزمون‌های تکمیلی مشخص شد که خواندن تنظیمات سطح بلوک باید از تنظیمات داخل textها جدا باشد. منطق خواندن assignmentها اصلاح شد تا مقدارهای داخلی یک text به‌اشتباه به متن‌های دیگر نشت نکنند. اکنون ویژگی‌های سطح xoxe به‌عنوان تنظیمات مشترک بلوک خوانده می‌شوند و مقدارهای هر text فقط همان خروجی را بازنویسی می‌کنند. این رفتار با آزمون اختصاصی ارث‌بری و بازنویسی محلی بررسی شده است.
 
 ۳۳.۵. آزمون‌های تکمیلی
 
@@ -1552,7 +1557,7 @@ Not implemented:
 
 32.18. Testing status
 
-The latest successful CORE GitHub Actions run for commit c0c8c49deb92c72c6b27e5595f58d6f60cf8835a passed 48 automated tests with 0 failures. The tests cover the implemented CXP and XOXE behavior, including the documented style properties, materials, transforms, curves, fonts, inputs, functions and validation boundaries. Automated tests verify program behavior and generated markup; they do not prove identical visual rendering in every browser, operating system or device. Browser-level visual testing must be performed separately.
+The latest successful CORE GitHub Actions run for commit b6d441a2d3aa528c2406eb910afe8d40bf6f779b passed 56 automated tests with 0 failures. The tests cover the implemented CXP and XOXE behavior, including the documented style properties, materials, transforms, curves, fonts, inputs, functions and validation boundaries. Automated tests verify program behavior and generated markup; they do not prove identical visual rendering in every browser, operating system or device. Browser-level visual testing must be performed separately.
 
 32.19. Learning sequence
 
