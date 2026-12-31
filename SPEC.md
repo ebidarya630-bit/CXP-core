@@ -4,6 +4,10 @@
 **Ecosystem:** AXT CORE  
 **Purpose:** Named-text content exchange through COXTEX entries.
 
+## XOXE name and pronunciation
+
+The official one-word pronunciation of **XOXE** is **کوکس**. Its Latin phonetic spelling is **COXE**. The name is spoken as a complete word, not letter by letter.
+
 CXP defines the contract between a CORE source file and text content stored separately from that source.
 
 ## 1. COXTEX entry
