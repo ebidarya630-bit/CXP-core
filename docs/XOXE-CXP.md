@@ -128,7 +128,7 @@ XOXE CXP supports self-closing `<mesh />` declarations inside a section-owned bl
 </xoxe>
 ```
 
-The compiler exposes validated descriptors as `compiled.meshes`. A host-provided Three.js Font and Three.js namespace are passed to `createXOXE3D(THREE, font, descriptor)` to create a real extruded glyph mesh. `mountXOXE3D(container, THREE, font, descriptor)` additionally creates a lit WebGL scene, handles container resizing, and returns a `dispose()` method for cleanup.
+The compiler exposes validated descriptors as `compiled.meshes`. The mesh font alias resolves to a Three.js Font object loaded by FontLoader from typeface JSON. It is separate from the CSS font aliases used by 2D text. A host-provided Three.js Font and Three.js namespace are passed to `createXOXE3D(THREE, font, descriptor)` to create a real extruded glyph mesh. `mountXOXE3D(container, THREE, font, descriptor)` additionally creates a lit WebGL scene, handles container resizing, and returns a `dispose()` method for cleanup.
 
 PBR presets include standard, metal, glass, stone, wood, ceramic, fabric and liquid. They use `MeshPhysicalMaterial` properties including roughness, metalness, transmission, thickness, IOR, clearcoat and sheen. Optional host-provided texture maps are supported. For convincing glass/liquid reflections, provide an environment map and configure the WebGL renderer for transmission.
 
