@@ -60,13 +60,30 @@ The reference integration is implemented in the AXT CORE repository as `loadCore
 
 CXP format changes should be versioned. Changes to entry naming, comment handling, or import resolution that break existing content require a major version change.
 
-
 ## 7. XOXE text styling extension
 
 XOXE is an optional authoring language for styling COXTEX text. CORE enables it with the exact statement `import xoxe cxp`. This statement is an extension switch, not a request to resolve a COXTEX entry named "xoxe cxp".
 
-XOXE's initial property families include typography, dimensions and stretch, alignment and direction, symbols and numeric formatting, solid and gradient colors, text decoration, outline and shadow, and material treatments such as liquid, metallic, wood, glass, stone, paper, fabric, and glow.
+XOXE defines typography, dimensions and stretch, alignment and direction, symbols and numeric formatting, solid and gradient colors, text decoration, outline and shadow, and material treatments.
 
-The detailed initial design and examples are in [docs/XOXE-CXP.md](docs/XOXE-CXP.md).
+### 7.1 Local font imports
 
-The extension switch is implemented in the CORE loader. The full XOXE parser, validator, and renderer remain future implementation work and must not be represented as shipped functionality.
+Inside an `<xoxe>` block, a font file can be registered under an alias:
+
+```text
+<xoxe>
+  import font "assets/fonts/AXT-Sans.woff2" as axt-sans
+  <text>
+    value = "AXT CORE"
+    font = axt-sans
+  </text>
+</xoxe>
+```
+
+The path is relative to an asset root explicitly supplied by the host. Supported formats are `.woff2`, `.woff`, `.ttf`, and `.otf`. Font aliases must be unique within the XOXE document and are referenced by the `font` property.
+
+The host must restrict resolution to approved local asset roots. Missing files, unsupported formats, duplicate aliases, and paths escaping those roots are errors. Remote font fetching is not part of this specification. Font imports reference project assets; they do not embed or copy font bytes into COXTEX content.
+
+The detailed XOXE design is in [docs/XOXE-CXP.md](docs/XOXE-CXP.md).
+
+The CORE integration recognizes the XOXE opt-in switch. A complete XOXE parser, validator, secure font-asset resolver, and renderer remain future implementation work and must not be represented as shipped functionality.
