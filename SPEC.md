@@ -100,7 +100,7 @@ Example:
 
 ## 11. 3D runtime and PBR materials
 
-The host injects a compatible Three.js namespace and a loaded Three.js Font:
+The mesh font alias must resolve to a Three.js Font object loaded with FontLoader from typeface JSON. It is separate from CSS WOFF/TTF font aliases. The host injects a compatible Three.js namespace and loaded Three.js Font:
 
 ```js
 import { compileXOXE, createXOXE3D, mountXOXE3D } from "@axt/cxp-core";
