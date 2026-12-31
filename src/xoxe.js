@@ -308,7 +308,8 @@ function nestedStyleDeclarations(inner) {
 function renderInline(baseText, inner, fontAliases, pathPrefix = "xoxe-inline") {
   const source = String(baseText);
   const declarations = [...String(inner || "").matchAll(/<(word|char)\b([^>]*)\/\s*>/gi)]
-    .map((match, index) => ({ tag: match[1].toLowerCase(), attrs: attributes(match[2]), index }));
+    .map((match, index) => ({ tag: match[1].toLowerCase(), attrs: attributes(match[2]), index }))
+    .concat(nestedStyleDeclarations(inner));
   const words = declarations.filter(item => item.tag === "word");
   const chars = declarations.filter(item => item.tag === "char");
   const isWordChar = char => Boolean(char && /[\p{L}\p{N}_]/u.test(char));
@@ -388,7 +389,7 @@ function parseTextNodes(block) {
     const valueMatch = body.match(/^\s*value\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\r\n]+))\s*(?:\r?\n|$)/i);
     if (!valueMatch) throw new XOXEError("<text> requires a value declaration.", "XOXE_VALUE_REQUIRED");
     const value = (valueMatch[1] ?? valueMatch[2] ?? valueMatch[3]).trim();
-    const inner = body.split(/\r?\n/).filter(line => /^\s*<(?:word|char)\b/i.test(line)).join("\n");
+    const inner = body.replace(valueMatch[0], "");
     nodes.push({ values: { ...attributes(m[1]), ...values }, value, inner });
   }
   return nodes;
