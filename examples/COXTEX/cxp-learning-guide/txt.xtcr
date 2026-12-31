@@ -1144,7 +1144,96 @@ c0c8c49deb92c72c6b27e5595f58d6f60cf8835a
 هر قابلیت تازه باید ابتدا در موتور پیاده‌سازی شود، سپس برای حالت صحیح و حالت خطا آزمون داشته باشد، و در نهایت با مثال و محدودیت‌هایش به همین راهنما اضافه شود.
 
 ==================================================
-۳۳. English Edition: CXP and XOXE CXP Complete Learning Guide
+۳۳. قابلیت‌های تکمیلی API و آزمون‌های جدید
+==================================================
+
+۳۳.۱. گزینه curve3d
+
+گزینه curve3d یک افکت CSS از پیش تعریف‌شده برای ایجاد زاویه و حس عمق در نوشته است. این گزینه مسیر خمیده SVG تولید نمی‌کند؛ برای مسیر خمیده واقعی متن از curve استفاده می‌شود.
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "AXT DIMENSION"
+    size = 30px
+    weight = 900
+    color = "#08FFC8"
+    curve3d = true
+  </text>
+</xoxe>
+
+خروجی این ویژگی شامل display:inline-block و transform با perspective(500px) و rotateX(12deg) است. این جلوه سه‌بعدی واقعی نیست و به CSS متکی است.
+
+۳۳.۲. انتخاب بخش با options.section
+
+به‌صورت پیش‌فرض compileXOXE، renderXOXEText و runXOXE بلوک‌های دارای section = cxp را پردازش می‌کنند. میزبان می‌تواند نام بخش دیگری را در options.section تعیین کند.
+
+import { compileXOXE, renderXOXEText, runXOXE } from "@axt/core";
+
+const compiled = compileXOXE(source, { section: "studio" });
+const html = renderXOXEText(source, { section: "studio" });
+const runtime = runXOXE(source, { section: "studio" });
+
+در این حالت فقط بلوک‌هایی پردازش می‌شوند که section آن‌ها دقیقاً studio باشد. مقدار section در نتیجه compile نیز برگردانده می‌شود. اگر هیچ بلوکی با آن بخش وجود نداشته باشد، خروجی خالی و بدون خطا خواهد بود.
+
+۳۳.۳. معرفی fontAliases
+
+گزینه fontAliases آرایه‌ای از نام‌های فونت است که میزبان آن‌ها را از قبل می‌شناسد. این گزینه به styleFor کمک می‌کند نام alias را به‌عنوان نام یک فونت سفارشی در CSS پردازش کند.
+
+const compiled = compileXOXE(source, {
+  fontAliases: ["axt-sans", "axt-display"]
+});
+
+در XOXE:
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "AXT CORE"
+    font = axt-sans
+    <word value="CORE" font="axt-display" />
+  </text>
+</xoxe>
+
+توجه: fontAliases خودش فایل فونت را بارگذاری نمی‌کند و صحت وجود فایل را تضمین نمی‌کند. برای بارگذاری فایل محلی از import font و loadXOXEFonts استفاده می‌شود. میزبان باید aliasهای خروجی بارگذاری فونت را در زمان کامپایل در اختیار موتور قرار دهد.
+
+۳۳.۴. ارث‌بری تنظیمات بلوک
+
+ویژگی‌هایی که در سطح بلوک xoxe تعریف می‌شوند، برای textهای داخل همان بلوک قابل استفاده‌اند. مقدارهای محلی text می‌توانند مقدار ارث‌رسیده را بازنویسی کنند.
+
+<xoxe>
+  section = cxp
+  size = 20px
+  color = #08FFC8
+  weight = 700
+  <text>
+    value = "Parent style"
+  </text>
+  <text>
+    value = "Local override"
+    size = 32px
+    color = #ffffff
+  </text>
+</xoxe>
+
+در این مثال هر دو متن وزن ۷۰۰ را از بلوک می‌گیرند، اما متن دوم اندازه و رنگ مستقل خود را دارد.
+
+۳۳.۵. آزمون‌های تکمیلی
+
+برای بررسی دقیق‌تر قابلیت‌های موجود، آزمون‌هایی برای موارد زیر به مجموعه تست افزوده شده‌اند:
+- curve3d و خروجی CSS مورد انتظار
+- انتخاب section غیرپیش‌فرض و جداسازی بلوک‌ها
+- fontAliases برای متن اصلی و word
+- ارث‌بری تنظیمات بلوک و بازنویسی محلی
+- خطای نبود assetRoots
+- تشخیص فونت مبهم در چند asset root
+- رفتار بخش ناشناخته و خروجی خالی
+- واحدهای معتبر و نامعتبر curve
+
+نتیجه نهایی این آزمون‌ها باید از اجرای GitHub Actions خوانده شود. تا پایان اجرای workflow، تعداد تست‌های موفق جدید را قطعی اعلام نکنید.
+
+==================================================
+۳۴. English Edition: CXP and XOXE CXP Complete Learning Guide
 ==================================================
 
 This English edition follows the Persian guide above. The Persian edition is the primary edition of this file. Both editions describe the current implementation, not a future feature wishlist.
