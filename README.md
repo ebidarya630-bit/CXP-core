@@ -2,6 +2,10 @@
 
 CXP is the named-text content exchange layer for the AXT CORE ecosystem. It defines how CORE requests text content stored in COXTEX entries and how those entries are identified and resolved.
 
+## XOXE pronunciation
+
+The official one-word pronunciation of **XOXE** is **کوکس**, written phonetically in Latin characters as **COXE**. Read it as one complete word, not as the names of the individual letters.
+
 CXP is **not** a progress display or progress-reporting system.
 
 ## COXTEX entry format
