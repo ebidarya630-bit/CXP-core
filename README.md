@@ -118,4 +118,4 @@ const mounted = mountXOXE3D(container, THREE, loadedFont, descriptor);
 
 Supported PBR presets: `standard`, `metal`, `glass`, `stone`, `wood`, `ceramic`, `fabric`, and `liquid`. Presets set physically based roughness, metalness, transmission, clearcoat, sheen and index-of-refraction parameters where appropriate. Optional texture maps can be supplied through `materialMaps`. Glass and liquid benefit from an environment map and a renderer configured for transmission.
 
-The host supplies Three.js and a loaded font. `mountXOXE3D` creates a lit WebGL scene, sizes it to the container, observes resize changes, and returns a disposable renderer handle. Call `dispose()` when the view is removed.
+The mesh `font` alias resolves to a host-provided Three.js Font object loaded with `FontLoader` (typeface JSON). This is separate from the WOFF/TTF CSS font aliases used for 2D text. The host supplies Three.js and the loaded 3D font. `mountXOXE3D` creates a lit WebGL scene, sizes it to the container, observes resize changes, and returns a disposable renderer handle. Call `dispose()` when the view is removed.
