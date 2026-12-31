@@ -2,6 +2,10 @@
 
 XOXE is the text styling language used by CXP. COXTEX remains the content container; XOXE is an optional authoring layer for defining how text should look.
 
+## Official pronunciation
+
+**XOXE** is pronounced as one complete English-style word: **کوکس**. Its Latin phonetic spelling is **COXE**. Do not pronounce the name by spelling out the individual letters X-O-X-E. This pronunciation is the official reading used throughout AXT CORE and CXP documentation.
+
 Enable the authoring layer from CORE with:
 
 ```xml
