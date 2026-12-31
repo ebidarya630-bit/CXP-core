@@ -7,7 +7,7 @@
   "exports": {
     ".": "./src/index.js",
     "./xoxe": "./src/xoxe.js",
-    "./coxt ex": "./src/cxp.js"
+    "./coxtex": "./src/cxp.js"
   },
   "scripts": { "test": "node --test" },
   "license": "MIT"
