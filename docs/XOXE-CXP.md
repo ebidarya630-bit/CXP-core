@@ -1,6 +1,6 @@
 # XOXE for CXP
 
-XOXE (pronounced **Zox**) is the text styling language used by CXP. COXTEX remains the content container; XOXE is an optional authoring layer for defining how text should look.
+XOXE is the text styling language used by CXP. COXTEX remains the content container; XOXE is an optional authoring layer for defining how text should look.
 
 Enable the authoring layer from CORE with:
 
@@ -38,10 +38,46 @@ name = heading txt
 </xoxe>
 ```
 
+## Importing local font files
+
+XOXE supports named font imports from files inside the host project's permitted asset roots. Declare font imports inside the `<xoxe>` block, then use the alias as the `font` value:
+
+```text
+name = branded heading
+
+<xoxe>
+  import font "assets/fonts/AXT-Sans.woff2" as axt-sans
+
+  <text>
+    value = "Welcome to AXT"
+    font = axt-sans
+    size = 32px
+    weight = 700
+  </text>
+</xoxe>
+```
+
+The path is relative to the project asset root supplied by the host, not to an arbitrary machine location. The host must resolve it only inside explicitly allowed asset roots. A path that escapes those roots, is missing, or cannot be read must produce a clear error. XOXE must not fetch remote fonts or silently fall back to an unrelated file.
+
+Supported font file formats:
+- `.woff2`
+- `.woff`
+- `.ttf`
+- `.otf`
+
+Rules:
+1. Each imported font has one explicit alias introduced by `as`.
+2. The alias is used as the value of `font`, for example `font = axt-sans`.
+3. Import aliases must be unique within the XOXE document.
+4. Font paths must be quoted and use project-relative paths.
+5. The host is responsible for making the resolved font asset available to the renderer.
+6. A font import does not embed or copy the font into the COXTEX text; it references the project asset.
+7. Built-in/system font family names may still be used directly without an import.
+
 ## Initial property groups
 
 ### Typography
-- `font`: font family
+- `font`: built-in font family name or imported font alias
 - `size`: text size with an explicit unit
 - `weight`: numeric font weight
 - `stretch`: horizontal text scale
@@ -95,4 +131,4 @@ Material names describe visual treatments, not guaranteed physical simulation. L
 3. COXTEX's `name = ...` declaration remains unchanged.
 4. Plain text remains valid. XOXE is not mandatory for ordinary text.
 5. Values must be explicit and predictable; unknown properties should be reported rather than silently reinterpreted.
-6. This is the initial language design. A parser, validator, and renderer are separate implementation stages and must not be described as complete until implemented and tested.
+6. This is the language design. A parser, validator, secure asset resolver, and renderer are separate implementation stages and must not be described as complete until implemented and tested.
