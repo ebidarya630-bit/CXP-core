@@ -1,97 +1,61 @@
 # CXP Specification
 
-**Name:** CXP  
-**Expansion:** CORE X Progress  
-**Parent ecosystem:** AXT CORE  
-**Purpose:** Standard progress reporting for CORE operations and packages.
+**Project:** CXP-Core  
+**Ecosystem:** AXT CORE  
+**Purpose:** Named-text content exchange through COXTEX entries.
 
-## 1. Operation lifecycle
+CXP defines the contract between a CORE source file and text content stored separately from that source.
 
-Every reportable operation follows this lifecycle:
+## 1. COXTEX entry
 
-- `pending`: created but not started.
-- `running`: work is actively being performed.
-- `completed`: all required work succeeded.
-- `failed`: the operation stopped because of an error.
+A COXTEX entry is a UTF-8 text file whose physical filename is always:
 
-A completed operation is the only state that may report a final 100%.
+```text
+txt.xtcr
+```
 
-## 2. Progress calculation
+The first non-empty, non-comment line must be a name declaration:
 
-When the runtime knows the total amount of work:
+```text
+name = html txt
+```
 
-~~~text
-percentage = floor(completed_units / total_units * 100)
-~~~
+The declared name is the entry's public identifier. It is not derived from the directory name or physical filename.
 
-Constraints:
+## 2. Content body
 
-- `total_units` must be greater than zero.
-- `completed_units` must be between zero and `total_units`.
-- The displayed value must be clamped to 0–100.
-- The runtime must not estimate progress from elapsed time.
-- The runtime must not report 100% before the operation is completed.
+All lines after the declaration form the content body, except comment lines. A comment line is any line whose first non-whitespace character is `#`.
 
-When the total is unknown, CXP uses an indeterminate state. It must not display a made-up percentage.
+Comment lines are omitted from the resolved content. Other lines, including blank lines, are preserved.
 
-## 3. Stage reporting
+## 3. Import request
 
-An operation may expose named stages. Suggested stage names include:
+A CORE source requests a COXTEX entry by writing an import statement inside its `<core>` root:
 
-- `discover`
-- `load`
-- `parse`
-- `resolve`
-- `connect`
-- `ready`
+```xml
+<core>
+  import html txt
+</core>
+```
 
-These names describe work; they do not imply fixed percentage ranges. A runtime may expose a stage label while keeping the overall percentage indeterminate.
+The name is the complete remainder of the import line after the `import ` keyword. Names may contain spaces.
 
-## 4. Event contract
+## 4. Search and resolution
 
-A CXP progress event should contain:
+The host provides an ordered list of search roots. The resolver recursively searches those roots for files named `txt.xtcr`.
 
-| Field | Meaning |
-|---|---|
-| `operation` | Stable identifier for the operation |
-| `label` | Human-readable operation name |
-| `status` | pending, running, completed, or failed |
-| `stage` | Current stage, if applicable |
-| `completed` | Completed work units, if measurable |
-| `total` | Total work units, if known |
-| `percentage` | Derived percentage, otherwise null |
-| `message` | Optional short status detail |
-| `error` | Error detail when status is failed |
+- Exactly one matching declared name: return its content.
+- No matching declared name: fail with a not-found error.
+- More than one matching declared name: fail with an ambiguity error.
 
-The event is a conceptual contract. The final native CORE syntax and concrete field types must match the CORE runtime.
+The resolver must not search outside the supplied roots, follow network locations, or infer names from paths.
 
-## 5. Multiple operations
+## 5. CORE integration boundary
 
-When several imports run as part of one parent operation, the runtime may report each child operation separately or aggregate them.
+CORE owns parsing the import statements and invoking CXP. CXP owns the COXTEX entry format and name-resolution rules. The host owns the allowed search roots.
 
-An aggregate percentage is valid only when the runtime has meaningful totals for every included child operation. Unknown child totals must not be silently treated as zero or guessed.
+The reference integration is implemented in the AXT CORE repository as `loadCore(source, { roots })`.
 
-## 6. User-interface guidance
+## 6. Versioning
 
-Recommended display:
-
-- Known total: progress bar + percentage + current stage.
-- Unknown total: animated indeterminate indicator + current stage.
-- Completed: 100% + completion label.
-- Failed: error state + concise reason.
-
-The UI should remain small and consistent across CORE tools.
-
-## 7. Runtime responsibilities
-
-The CORE runtime owns the progress lifecycle and event delivery. Packages such as COXTEX report work through the runtime contract; they should not each invent a separate progress system.
-
-## 8. Versioning
-
-The CXP contract will use semantic versioning:
-
-- MAJOR: incompatible event or lifecycle changes.
-- MINOR: backward-compatible capabilities.
-- PATCH: clarifications and compatible corrections.
-
-The first public release should be tagged only after the native runtime adapter and tests are available.
+CXP format changes should be versioned. Changes to entry naming, comment handling, or import resolution that break existing content require a major version change.
