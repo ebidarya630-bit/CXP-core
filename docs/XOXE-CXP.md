@@ -104,6 +104,28 @@ Rules:
 - `symbol`: symbol handling
 - `numeric-style`: decimal, grouped, or custom
 
+## Per-word styling
+
+A `<word>` declaration styles a matching whole-word token inside the parent text value. Multiple words can each have independent overrides; properties not specified on a word inherit visually from the parent text style.
+
+```text
+<xoxe>
+  <text>
+    value = "Welcome to AXT CORE"
+    font = Arial
+    size = 20px
+    color = "#eeeeee"
+
+    <word value="AXT" font="axt-sans" color="#08FFC8" weight="700" />
+    <word value="CORE" color="#ffffff" material="metallic" />
+  </text>
+</xoxe>
+```
+
+The current renderer supports font, size, weight, italic, color, background, letter-spacing, line-height, decoration, opacity, stretch, and metallic/glow material treatments on individual words. It escapes text and validates values before producing HTML. Whole-word matching is case-sensitive and does not yet support character ranges or nested styles.
+
+With the JavaScript CORE loader, rendered output is available in `result.rendered[contentName]`; generated font-face CSS is in `result.xoxe.css`.
+
 ## Material examples
 
 ```text
@@ -131,4 +153,4 @@ Material names describe visual treatments, not guaranteed physical simulation. L
 3. COXTEX's `name = ...` declaration remains unchanged.
 4. Plain text remains valid. XOXE is not mandatory for ordinary text.
 5. Values must be explicit and predictable; unknown properties should be reported rather than silently reinterpreted.
-6. This is the language design. A parser, validator, secure asset resolver, and renderer are separate implementation stages and must not be described as complete until implemented and tested.
+6. The current CORE implementation includes a local font loader, safe font path resolution, style validation, and an HTML renderer for the supported text and per-word properties. Unsupported material treatments remain errors until their renderer is implemented.
