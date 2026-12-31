@@ -59,3 +59,14 @@ The reference integration is implemented in the AXT CORE repository as `loadCore
 ## 6. Versioning
 
 CXP format changes should be versioned. Changes to entry naming, comment handling, or import resolution that break existing content require a major version change.
+
+
+## 7. XOXE text styling extension
+
+XOXE is an optional authoring language for styling COXTEX text. CORE enables it with the exact statement `import xoxe cxp`. This statement is an extension switch, not a request to resolve a COXTEX entry named "xoxe cxp".
+
+XOXE's initial property families include typography, dimensions and stretch, alignment and direction, symbols and numeric formatting, solid and gradient colors, text decoration, outline and shadow, and material treatments such as liquid, metallic, wood, glass, stone, paper, fabric, and glow.
+
+The detailed initial design and examples are in [docs/XOXE-CXP.md](docs/XOXE-CXP.md).
+
+The extension switch is implemented in the CORE loader. The full XOXE parser, validator, and renderer remain future implementation work and must not be represented as shipped functionality.
