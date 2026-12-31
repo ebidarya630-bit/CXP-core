@@ -1,12 +1,26 @@
 # CXP-Core
 
-CXP is the named-text content exchange layer for the AXT CORE ecosystem. It defines how CORE requests text content stored in COXTEX entries and how those entries are identified and resolved.
+CXP is the named-text content system in the AXT CORE ecosystem. It lets authors define text content by a public name, store it in COXTEX entries, and let CORE import it without requiring styling code for ordinary text.
+
+## Learn CXP and XOXE CXP
+
+**For learning, understanding, and practicing the complete current CXP and XOXE CXP feature set, read the guide file:**
+
+[examples/COXTEX/cxp-learning-guide/txt.xtcr](examples/COXTEX/cxp-learning-guide/txt.xtcr)
+
+The guide is written as plain text and explains the architecture, syntax, implemented features, examples, testing status, and current limitations. Read and study that file to learn how to use CXP and XOXE CXP.
 
 ## XOXE pronunciation
 
 The official one-word pronunciation of **XOXE** is **کوکس**, written phonetically in Latin characters as **COXE**. Read it as one complete word, not as the names of the individual letters.
 
-CXP is **not** a progress display or progress-reporting system.
+## Architecture
+
+- **CXP** is the simple named-text content layer. Authors declare a content name and write plain text without needing programming code.
+- **COXTEX** is the storage and exchange format. Every content entry is a file named `txt.xtcr`.
+- **XOXE CXP** is the programming and rendering engine for advanced text processing and design. It parses XOXE blocks, validates supported properties, loads approved local fonts, and generates HTML/SVG output.
+
+CXP is not a progress display or progress-reporting system.
 
 ## COXTEX entry format
 
@@ -31,11 +45,7 @@ A CORE source requests an entry by its declared name:
 </core>
 ```
 
-The CORE host supplies one or more COXTEX search roots. The resolver searches for `txt.xtcr` entries, reads their `name` declarations, and returns the matching text.
-
-## XOXE text styling
-
-XOXE is the optional text styling language for CXP. Enable it from CORE with:
+To enable the CXP-specific XOXE engine, add the extension import:
 
 ```xml
 <core>
@@ -44,14 +54,21 @@ XOXE is the optional text styling language for CXP. Enable it from CORE with:
 </core>
 ```
 
-XOXE defines typography, sizing, stretch, symbols and numeric formatting, solid and gradient colors, and material styles such as liquid, metallic, wood, glass, stone, paper, fabric, and glow. Plain COXTEX text remains valid without the XOXE import.
+The statement `import xoxe cxp` enables the extension. It is not a COXTEX content name. Without it, imported COXTEX content remains plain text.
 
-### Local font files
+## Current XOXE CXP capabilities
+
+The current CORE implementation includes typography, spacing and box properties, colors and CSS gradients, visual material treatments, 2D/3D CSS transforms, perspective and depth shadows, SVG path-based curved text, word/character style declarations, approved local font loading, input declarations, restricted functions with `set` and `update`, validation, and HTML/SVG output generation.
+
+These features are implemented as an initial text-design engine. CSS transforms are visual 3D effects, not a real 3D mesh; material names are CSS treatments, not physical simulations. Character-range editing, arbitrary curve paths, animation, and a complete nested style tree are not implemented.
+
+## Local font files
 
 Inside an XOXE block, import a font file from the project's allowed asset root and give it an alias:
 
 ```text
 <xoxe>
+  section = cxp
   import font "assets/fonts/AXT-Sans.woff2" as axt-sans
   <text>
     value = "Welcome to AXT"
@@ -60,37 +77,21 @@ Inside an XOXE block, import a font file from the project's allowed asset root a
 </xoxe>
 ```
 
-Supported file formats: `.woff2`, `.woff`, `.ttf`, and `.otf`. Use the alias in the `font` property. Paths are project-relative and must remain inside asset roots explicitly allowed by the host. Remote font downloads are not supported by this design.
+Supported file formats: `.woff2`, `.woff`, `.ttf`, and `.otf`. Use the alias in the `font` property. Paths must remain inside asset roots explicitly allowed by the host. Remote font downloads are not supported.
 
-See [XOXE-CXP.md](docs/XOXE-CXP.md) for the current engine scope, syntax, implemented capabilities, and remaining work. The initial compiler/runtime and rendering subset are implemented in the AXT CORE repository.
+## Testing
 
-## Resolution rules
+The current CORE GitHub Actions run for commit `cd0b1072c48382d9429caea71fb96c638fbdb41e` completed successfully: 26 tests passed and 0 failed.
 
-1. Only files named `txt.xtcr` are COXTEX entries.
-2. The declaration is written as `name = <content name>`.
-3. Names are matched exactly after trimming surrounding whitespace.
-4. Lines beginning with `#` are comments and are excluded from returned content.
-5. A missing name is an error.
-6. If more than one entry has the same name across the supplied roots, resolution is ambiguous and must fail.
-7. Search is limited to the roots explicitly supplied by the host.
+The tests cover the current compiler/runtime behavior, including COXTEX resolution, typography, spacing, gradients, materials, transforms, curved text, font loading, validation, inputs, and restricted functions. Automated tests of generated markup do not replace visual browser testing.
 
-## Repository layout
+## Further documentation
 
-```text
-CXP-core/
-├── README.md
-├── SPEC.md
-├── docs/
-│   └── COXTEX.md
-└── examples/
-    └── COXTEX/
-        ├── html/
-        │   └── txt.xtcr
-        └── footer/
-            └── txt.xtcr
-```
+See [XOXE-CXP.md](docs/XOXE-CXP.md) for the XOXE CXP architecture and design notes.
 
-The executable resolver is integrated into the CORE repository. This repository owns the CXP/COXTEX format contract and examples.
+For complete learning material, syntax examples, feature descriptions, and limitations, read and study [the CXP learning guide](examples/COXTEX/cxp-learning-guide/txt.xtcr).
+
+The executable resolver and XOXE engine are integrated into the AXT CORE repository. This repository owns the CXP/COXTEX format contract, documentation, and examples.
 
 ## License
 
