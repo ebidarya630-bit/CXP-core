@@ -53,7 +53,7 @@ CXP-core/
 ├── docs/
 │   └── COXTEX.md
 └── examples/
-    └── coxt ex/
+    └── COXTEX/
         ├── html/
         │   └── txt.xtcr
         └── footer/
