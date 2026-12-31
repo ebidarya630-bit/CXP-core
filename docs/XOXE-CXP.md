@@ -19,12 +19,13 @@ XOXT is the shared kernel concept for individual AXT language sections. Each sec
 
 ## First XOXE text block
 
-A COXTEX file still uses the required physical filename `txt.xtcr` and internal `name` declaration. Its body can contain an XOXE block:
+A COXTEX file still uses the required physical filename `txt.xtcr` and internal `name` declaration. Its body can contain an XOXE block. The opening and closing tags are always `<xoxe>` and `</xoxe>`; the `section = cxp` declaration inside the block identifies which section-specific XOXE kernel owns it. This marker is independent of the physical file extension, so the same outer tags can be used in other file types with another section marker.
 
 ```text
 name = heading txt
 
 <xoxe>
+  section = cxp
   <text>
     value = "AXT CORE"
     font = "Arial"
@@ -46,6 +47,7 @@ XOXE supports named font imports from files inside the host project's permitted 
 name = branded heading
 
 <xoxe>
+  section = cxp
   import font "assets/fonts/AXT-Sans.woff2" as axt-sans
 
   <text>
@@ -110,6 +112,7 @@ A `<word>` declaration styles a matching whole-word token inside the parent text
 
 ```text
 <xoxe>
+  section = cxp
   <text>
     value = "Welcome to AXT CORE"
     font = Arial
