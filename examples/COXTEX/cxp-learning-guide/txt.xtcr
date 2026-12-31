@@ -1463,7 +1463,7 @@ Not implemented:
 
 32.18. Testing status
 
-The CORE repository contains automated regression tests for the implemented CXP and XOXE behavior. The GitHub Actions result is the source of truth for the current pass/fail count. Automated tests verify program behavior and generated markup; they do not prove identical visual rendering in every browser, operating system or device. Browser-level visual testing must be performed separately.
+The latest successful CORE GitHub Actions run for commit c0c8c49deb92c72c6b27e5595f58d6f60cf8835a passed 48 automated tests with 0 failures. The tests cover the implemented CXP and XOXE behavior, including the documented style properties, materials, transforms, curves, fonts, inputs, functions and validation boundaries. Automated tests verify program behavior and generated markup; they do not prove identical visual rendering in every browser, operating system or device. Browser-level visual testing must be performed separately.
 
 32.19. Learning sequence
 
