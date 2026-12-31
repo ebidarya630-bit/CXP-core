@@ -1243,6 +1243,87 @@ const compiled = compileXOXE(source, {
 
 This English edition follows the Persian guide above. The Persian edition is the primary edition of this file. Both editions describe the current implementation, not a future feature wishlist.
 
+32.0. Additional API capabilities and expanded test coverage
+
+32.0.1. curve3d
+
+The curve3d property adds a predefined CSS perspective tilt. It is not the same as curve: curve generates SVG text on a quadratic path, while curve3d applies a CSS transform.
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "AXT DIMENSION"
+    size = 30px
+    weight = 900
+    color = "#08FFC8"
+    curve3d = true
+  </text>
+</xoxe>
+
+The current effect uses display:inline-block and transform: perspective(500px) rotateX(12deg). It is a CSS visual effect, not real 3D geometry.
+
+32.0.2. Selecting a section with options.section
+
+compileXOXE, renderXOXEText and runXOXE default to section "cxp". A host can select another section:
+
+import { compileXOXE, renderXOXEText, runXOXE } from "@axt/core";
+
+const compiled = compileXOXE(source, { section: "studio" });
+const html = renderXOXEText(source, { section: "studio" });
+const runtime = runXOXE(source, { section: "studio" });
+
+Only blocks whose section assignment exactly matches "studio" are processed. The compiled result includes the selected section. If no matching block exists, the compiler returns an empty result without throwing.
+
+32.0.3. Supplying fontAliases
+
+fontAliases is an array of font names already known to the host. It is passed to the compiler so the style generator can recognize custom font aliases.
+
+const compiled = compileXOXE(source, {
+  fontAliases: ["axt-sans", "axt-display"]
+});
+
+Example XOXE:
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "AXT CORE"
+    font = axt-sans
+    <word value="CORE" font="axt-display" />
+  </text>
+</xoxe>
+
+fontAliases does not load font files and does not prove that a font exists. Use import font and loadXOXEFonts for local font loading. The host should pass the aliases from its font-loading result to the compiler.
+
+32.0.4. Block-level style inheritance
+
+Properties assigned at the XOXE block level are inherited by text nodes inside that block. A text node can override inherited values locally.
+
+<xoxe>
+  section = cxp
+  size = 20px
+  color = #08FFC8
+  weight = 700
+  <text>
+    value = "Parent style"
+  </text>
+  <text>
+    value = "Local override"
+    size = 32px
+    color = #ffffff
+  </text>
+</xoxe>
+
+Both outputs inherit weight 700. The second text overrides its size and color.
+
+32.0.5. Additional regression tests
+
+Additional tests cover curve3d output, non-default section selection, fontAliases on parent and inline styles, block-level inheritance, missing asset roots, ambiguous fonts across multiple roots, unknown-section empty output, and valid or invalid curve units. Check the latest GitHub Actions run for the final test count. Do not treat a queued or running workflow as a passing result.
+
+32.0.6. Block inheritance correction
+
+Expanded regression testing exposed a scoping issue: declarations inside a text node could be mistaken for block-level assignments. The assignment reader was corrected to respect nested tag boundaries. Block-level properties are now separated from text-local properties, and a text node's local values override only its own output. A dedicated regression test verifies this behavior.
+
 32.1. What is CXP?
 
 CXP is the named-text content system in the AXT CORE ecosystem. It lets an author store text in a COXTEX entry and import that content by its declared public name. Plain CXP content does not require styling code.
