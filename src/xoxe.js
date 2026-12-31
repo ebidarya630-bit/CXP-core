@@ -288,13 +288,13 @@ function curvedSvg(content, css, pathData, id) {
 function nestedStyleDeclarations(inner) {
   const declarations = [];
   const stack = [Object.create(null)];
-  const tokens = String(inner || "").match(/<\\/?style\\b[^>]*>|[^<]+/gi) || [];
+  const tokens = String(inner || "").match(/<\/?style\b[^>]*>|[^<]+/gi) || [];
   for (const token of tokens) {
-    if (/^<\\/style\\s*>$/i.test(token)) {
+    if (/^<\/style\s*>$/i.test(token)) {
       if (stack.length === 1) throw new XOXEError("Unexpected </style>.", "XOXE_INVALID_STYLE_TREE");
       stack.pop();
-    } else if (/^<style\\b/i.test(token)) {
-      const attrs = attributes(token.replace(/^<style\\b|\\s*\\/?>$/gi, ""));
+    } else if (/^<style\b/i.test(token)) {
+      const attrs = attributes(token.replace(/^<style\b|\s*\/?>$/gi, ""));
       stack.push({ ...stack[stack.length - 1], ...attrs });
     } else {
       const value = token.trim();
