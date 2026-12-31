@@ -8,7 +8,7 @@ CXP is the named-text content system in the AXT CORE ecosystem. It lets authors 
 
 [examples/COXTEX/cxp-learning-guide/txt.xtcr](examples/COXTEX/cxp-learning-guide/txt.xtcr)
 
-The guide is written as plain text and explains the architecture, syntax, implemented features, examples, testing status, and current limitations. Read and study that file to learn how to use CXP and XOXE CXP.
+The guide is named `coxtex cxp LR` (stored at the required physical path `examples/COXTEX/cxp-learning-guide/txt.xtcr`). It is bilingual, with Persian first and English second. It includes complete explanations, syntax references, many focused examples, full project examples, testing notes, security guidance, and clearly marked implementation limits.
 
 ## XOXE pronunciation
 
@@ -22,7 +22,7 @@ The official one-word pronunciation of **XOXE** is **کوکس**, written phoneti
 
 CXP is not a progress display or progress-reporting system.
 
-## COXTEX entry format
+The guide's COXTEX public name is `coxtex cxp LR`. Its physical filename remains `txt.xtcr`, as required by the COXTEX format.\n\n## COXTEX entry format
 
 Every content entry is stored in a file named `txt.xtcr`. Its first non-empty, non-comment line declares its public name:
 
