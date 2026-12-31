@@ -1219,6 +1219,21 @@ const compiled = compileXOXE(source, {
 در این مثال هر دو متن وزن ۷۰۰ را از بلوک می‌گیرند، اما متن دوم اندازه و رنگ مستقل خود را دارد.
 
 
+
+۳۳.۷. ویژگی‌ها در صفت‌های تگ text
+
+علاوه بر نوشتن ویژگی‌ها در خطوط داخل text، می‌توان بخشی از ویژگی‌های ظاهری را به‌صورت attribute در تگ آغازین text نوشت. اگر همان ویژگی داخل متن نیز تعریف شود، مقدار داخل متن اولویت دارد.
+
+<xoxe>
+  section = cxp
+  <text size="24px" color="#08FFC8" weight="700">
+    value = "Attribute styles"
+    size = 32px
+  </text>
+</xoxe>
+
+در این مثال اندازه نهایی ۳۲ پیکسل است و رنگ و وزن از attributeهای تگ گرفته می‌شوند.
+
 ۳۳.۶. اصلاح رفتار ارث‌بری تنظیمات
 
 در بررسی آزمون‌های تکمیلی مشخص شد که خواندن تنظیمات سطح بلوک باید از تنظیمات داخل textها جدا باشد. منطق خواندن assignmentها اصلاح شد تا مقدارهای داخلی یک text به‌اشتباه به متن‌های دیگر نشت نکنند. اکنون ویژگی‌های سطح xoxe به‌عنوان تنظیمات مشترک بلوک خوانده می‌شوند و مقدارهای هر text فقط همان خروجی را بازنویسی می‌کنند. این رفتار با آزمون اختصاصی ارث‌بری و بازنویسی محلی بررسی شده است.
@@ -1319,6 +1334,20 @@ Both outputs inherit weight 700. The second text overrides its size and color.
 32.0.5. Additional regression tests
 
 Additional tests cover curve3d output, non-default section selection, fontAliases on parent and inline styles, block-level inheritance, missing asset roots, ambiguous fonts across multiple roots, unknown-section empty output, and valid or invalid curve units. Check the latest GitHub Actions run for the final test count. Do not treat a queued or running workflow as a passing result.
+
+32.0.7. Styles in text tag attributes
+
+In addition to property assignments inside a text node, supported style values can be supplied as attributes on the opening text tag. If the same property is also assigned inside the text body, the inner assignment takes precedence.
+
+<xoxe>
+  section = cxp
+  <text size="24px" color="#08FFC8" weight="700">
+    value = "Attribute styles"
+    size = 32px
+  </text>
+</xoxe>
+
+In this example, the final size is 32px, while color and weight come from the opening tag attributes.
 
 32.0.6. Block inheritance correction
 
