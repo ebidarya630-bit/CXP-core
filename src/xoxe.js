@@ -343,9 +343,10 @@ function renderInline(baseText, inner, fontAliases, pathPrefix = "xoxe-inline") 
     }
     return output + escapeHtml(raw.slice(cursor)) + unmatched.join("");
   };
-  const segments = typeof Intl.Segmenter === "function"
-    ? [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(source)].map(item => item.segment)
-    : Array.from(source);
+  if (typeof Intl.Segmenter !== "function") {
+    throw new XOXEError("Grapheme-aware character ranges require Intl.Segmenter.", "XOXE_GRAPHEME_UNSUPPORTED");
+  }
+  const segments = [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(source)].map(item => item.segment);
   const boundaries = [0];
   for (const segment of segments) boundaries.push(boundaries[boundaries.length - 1] + segment.length);
   const ranges = [];
