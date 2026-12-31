@@ -1,4 +1,4 @@
-name = cxp complete learning guide
+name = coxtex cxp LR
 
 راهنمای جامع CXP و XOXE CXP
 نسخه آموزشی بر پایه قابلیت‌های موجود در AXT CORE در تاریخ ۳۱ دسامبر ۲۰۲۶
@@ -984,4 +984,463 @@ runXOXE:
 این فایل راهنمای آموزشی پروژه است. با توسعه موتور، هر قابلیت تازه باید پس از پیاده‌سازی و تست، همراه با مثال و توضیح به همین راهنما اضافه شود.
 
 پایان راهنمای جامع CXP و XOXE CXP
+AXT CORE
+
+
+==================================================
+۲۸. نمونه پروژه اول: تیتر اصلی صفحه معرفی AXT
+==================================================
+
+هدف: ساخت یک تیتر بزرگ برای بخش Hero یک وب‌سایت معرفی برند.
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "BUILD THE FUTURE"
+    font = Arial
+    size = 42px
+    weight = 900
+    color = "#08FFC8"
+    align = center
+    letter-spacing = 2px
+    line-height = 1.2
+  </text>
+  <text>
+    value = "WITH AXT"
+    size = 30px
+    weight = 800
+    material = metallic
+    material-color = "#B8C2CC"
+    align = center
+  </text>
+</xoxe>
+
+این نمونه دو خروجی متنی مستقل می‌سازد. برای نمایش واقعی در صفحه، میزبان باید HTML تولیدشده را در محل مناسب صفحه قرار دهد.
+
+==================================================
+۲۹. نمونه پروژه دوم: کارت معرفی محصول
+==================================================
+
+هدف: تولید یک عنوان و توضیح کوتاه برای کارت محصول.
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "AXT COXE Y9"
+    size = 26px
+    weight = 900
+    color = "#08FFC8"
+  </text>
+  <text>
+    value = "Performance designed for creators."
+    size = 15px
+    color = "#D5DCE5"
+    line-height = 1.5
+  </text>
+  <text>
+    value = "NEXT GENERATION"
+    size = 12px
+    weight = 800
+    letter-spacing = 1px
+    material = glow
+    material-color = "#08FFC8"
+  </text>
+</xoxe>
+
+هر text یک خروجی جداگانه است. این موتور به‌تنهایی کارت HTML کامل، تصویر محصول یا چیدمان صفحه نمی‌سازد؛ میزبان وب باید ساختار کارت و جای‌گذاری خروجی‌ها را انجام دهد.
+
+==================================================
+۳۰. نمونه پروژه سوم: نوشته خمیده و جلوه عمق
+==================================================
+
+هدف: نمایش یک نوشته تزئینی با مسیر خمیده و یک نوشته دیگر با ظاهر عمق‌دار.
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "AXT STUDIO"
+    size = 32px
+    weight = 900
+    color = "#08FFC8"
+    curve = 38px
+    align = center
+  </text>
+  <text>
+    value = "CREATE WITHOUT LIMITS"
+    size = 22px
+    weight = 800
+    color = "#FFFFFF"
+    perspective = 650px
+    rotatex = 14deg
+    depth = 4px
+  </text>
+</xoxe>
+
+خمیدگی فعلی با یک مسیر SVG از نوع quadratic ساخته می‌شود. عمق و پرسپکتیو با CSS و سایه ایجاد می‌شوند و مدل سه‌بعدی واقعی نیستند.
+
+==================================================
+۳۱. نمونه پروژه چهارم: متن چندزبانه و راست‌چین
+==================================================
+
+هدف: ساخت یک عنوان فارسی و یک زیرعنوان انگلیسی در یک سند XOXE.
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "آینده را طراحی کن"
+    font = Arial
+    size = 34px
+    weight = 900
+    color = "#08FFC8"
+    direction = rtl
+    align = right
+  </text>
+  <text>
+    value = "DESIGN THE FUTURE"
+    font = Arial
+    size = 18px
+    weight = 700
+    color = "#FFFFFF"
+    direction = ltr
+    align = left
+    letter-spacing = 1px
+  </text>
+</xoxe>
+
+==================================================
+۳۲. English Edition: CXP and XOXE CXP Complete Learning Guide
+==================================================
+
+This English edition follows the Persian guide above. The Persian edition is the primary edition of this file. Both editions describe the current implementation, not a future feature wishlist.
+
+32.1. What is CXP?
+
+CXP is the named-text content system in the AXT CORE ecosystem. It lets an author store text in a COXTEX entry and import that content by its declared public name. Plain CXP content does not require styling code.
+
+COXTEX is the storage and exchange format. Every entry is physically stored in a file named txt.xtcr. Its first non-empty, non-comment line declares the public name.
+
+XOXE CXP is the optional text-processing and text-rendering engine. CORE enables it with:
+
+<core>
+  import xoxe cxp
+  import heading txt
+</core>
+
+The statement "import xoxe cxp" enables the extension. It is not a request to load a COXTEX entry named "xoxe cxp".
+
+32.2. COXTEX entry format
+
+name = heading txt
+
+Build the future with AXT CORE.
+# Comment lines are removed from imported content.
+
+The physical file is always txt.xtcr. The public name is independent of the directory name. CORE searches only host-provided roots. Missing and duplicate public names are errors.
+
+32.3. XOXE ownership
+
+All sections use the same opening and closing tags. The section assignment selects the owner:
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "Hello from CXP"
+    size = 28px
+  </text>
+</xoxe>
+
+The XOXE pronunciation is one complete word: Persian "کوکس", Latin phonetic spelling "COXE".
+
+32.4. Typography and text layout
+
+The current engine supports:
+- font, size, weight, italic, stretch
+- color, background, opacity, text-transform, decoration
+- align and direction
+- letter-spacing, word-spacing, line-height
+- margin and per-side margins
+- padding and per-side padding
+- border-radius, border-width, border-color, border-style
+- outline-width, outline-color, outline-style
+- text-shadow and box-shadow
+
+Example:
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "AXT CORE"
+    font = Arial
+    size = 36px
+    weight = 900
+    italic = false
+    color = "#08FFC8"
+    background = "#101820"
+    align = center
+    direction = ltr
+    letter-spacing = 2px
+    word-spacing = 4px
+    line-height = 1.3
+    padding = 12px
+    border-radius = 10px
+    text-shadow = 0 2px 8px #000
+  </text>
+</xoxe>
+
+32.5. Gradients
+
+The gradient property accepts linear-gradient, radial-gradient and conic-gradient CSS expressions. It applies a text-clipped background gradient.
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "GRADIENT"
+    size = 34px
+    weight = 900
+    gradient = linear-gradient(90deg, #08FFC8, #FFFFFF, #4D8DFF)
+  </text>
+</xoxe>
+
+32.6. Material treatments
+
+The supported material names are flat, metallic, glow, glass, liquid, wood, stone, paper and fabric. They are visual CSS treatments. They do not simulate real-world physical materials.
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "METALLIC AXT"
+    size = 32px
+    weight = 900
+    material = metallic
+    material-color = "#B8C2CC"
+  </text>
+</xoxe>
+
+32.7. Geometry and depth effects
+
+The engine supports rotate, rotateX, rotateY, rotateZ, skewX, skewY, scaleX, scaleY, perspective, depth and transform origin.
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "DIMENSION"
+    size = 32px
+    weight = 900
+    perspective = 700px
+    rotatex = 18deg
+    rotatey = -12deg
+    skewx = 4deg
+    scaleX = 1.1
+    scaleY = 0.9
+    depth = 5px
+    origin = center
+  </text>
+</xoxe>
+
+These are CSS transforms and shadows. They do not create a real 3D mesh.
+
+32.8. Curved text
+
+The curve property creates an SVG textPath using a quadratic path. The current syntax accepts a numeric value with px or percent units.
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "CURVED AXT"
+    size = 30px
+    weight = 800
+    color = "#08FFC8"
+    curve = 40px
+  </text>
+</xoxe>
+
+This is a single generated curve, not a general-purpose custom path editor.
+
+32.9. Word and character declarations
+
+The current syntax accepts self-closing word and char declarations:
+
+<text>
+  value = "Build with AXT CORE"
+  <word value="AXT" color="#08FFC8" weight="900" />
+  <char value="X" rotate="-8deg" />
+</text>
+
+Important current behavior: the compiler emits these declared token fragments after the base text value. It does not locate and replace matching occurrences inside the base value. Character-range selection, automatic matching and nested token trees are not implemented.
+
+32.10. Local font imports
+
+Font files must live inside an asset root explicitly approved by the host. Supported extensions are .woff2, .woff, .ttf and .otf. Remote font downloads are not supported.
+
+<xoxe>
+  section = cxp
+  import font "assets/fonts/AXT-Sans.woff2" as axt-sans
+  <text>
+    value = "AXT CORE"
+    font = axt-sans
+    size = 30px
+  </text>
+</xoxe>
+
+The host supplies assetRoots to loadXOXEFonts. The loader checks path boundaries, missing or ambiguous files, duplicate aliases, supported extensions and a 10 MiB size limit. It returns @font-face CSS and font data for the host to insert into its document.
+
+32.11. Inputs and restricted functions
+
+The compiler recognizes text, number and boolean input declarations. Number and boolean defaults are validated and converted to their corresponding JavaScript types.
+
+<xoxe>
+  section = cxp
+  <input name="headline" type="text" value="AXT" />
+  <input name="edition" type="number" value="1" />
+  <input name="published" type="boolean" value="true" />
+  <function name="revise" params="next">
+    set headline = $next
+    update status = ready
+  </function>
+</xoxe>
+
+The runtime supports only set and update statements. A variable can be referenced with $name. Unknown variables, unsupported statements, duplicate function names and undeclared arguments are rejected. Arbitrary JavaScript, loops and conditionals are not executed.
+
+Input declarations do not automatically create browser form controls. State updates do not automatically trigger a browser re-render. The host application must connect the runtime to its interface.
+
+32.12. JavaScript integration
+
+import { loadCore } from "@axt/core";
+
+const project = await loadCore(source, {
+  roots: ["./content"],
+  assetRoots: ["./project"]
+});
+
+project.imports["heading txt"];   // resolved plain COXTEX content
+project.rendered["heading txt"];  // generated HTML/SVG
+project.xoxe.css;                 // local font-face CSS
+
+The host inserts the generated markup and font CSS into the output document. XOXE does not automatically build the surrounding page layout.
+
+32.13. Complete project example: AXT landing-page headline
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "BUILD THE FUTURE"
+    size = 42px
+    weight = 900
+    color = "#08FFC8"
+    align = center
+    letter-spacing = 2px
+  </text>
+  <text>
+    value = "WITH AXT"
+    size = 30px
+    weight = 800
+    material = metallic
+    material-color = "#B8C2CC"
+    align = center
+  </text>
+</xoxe>
+
+This creates two independent text outputs. The host page is responsible for the hero container, spacing and responsive layout.
+
+32.14. Complete project example: product card copy
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "AXT COXE Y9"
+    size = 26px
+    weight = 900
+    color = "#08FFC8"
+  </text>
+  <text>
+    value = "Performance designed for creators."
+    size = 15px
+    color = "#D5DCE5"
+    line-height = 1.5
+  </text>
+  <text>
+    value = "NEXT GENERATION"
+    size = 12px
+    weight = 800
+    letter-spacing = 1px
+    material = glow
+    material-color = "#08FFC8"
+  </text>
+</xoxe>
+
+The XOXE engine creates text output only. The host builds the card structure and adds images, buttons and responsive layout.
+
+32.15. Complete project example: curved studio title
+
+<xoxe>
+  section = cxp
+  <text>
+    value = "AXT STUDIO"
+    size = 32px
+    weight = 900
+    color = "#08FFC8"
+    curve = 38px
+    align = center
+  </text>
+  <text>
+    value = "CREATE WITHOUT LIMITS"
+    size = 22px
+    weight = 800
+    color = "#FFFFFF"
+    perspective = 650px
+    rotatex = 14deg
+    depth = 4px
+  </text>
+</xoxe>
+
+32.16. Security and validation
+
+The compiler escapes HTML text and validates supported CSS values before generating output. Unsafe declarations, invalid colors, invalid lengths, unsupported material names, invalid transforms and unsafe font paths are rejected. Font resolution is limited to host-approved local roots.
+
+Do not pass untrusted generated markup into a page without applying the host application's own output and content security policy. The XOXE validator is one layer, not a replacement for the host's security model.
+
+32.17. Implemented behavior versus future work
+
+Implemented in the current CORE code:
+- COXTEX named-entry resolution and CORE imports
+- XOXE CXP section ownership
+- text compilation and HTML/SVG output
+- documented typography, spacing, border, outline and shadow properties
+- linear, radial and conic gradients
+- nine CSS material treatments
+- 2D/3D CSS transforms, perspective and depth shadows
+- SVG quadratic curved text
+- word and character token output fragments
+- approved local font loading
+- text, number and boolean input declarations
+- restricted set/update function execution
+- validation and error handling for the tested cases
+
+Not implemented:
+- in-place matching and replacement of words inside base text
+- character-range selection and nested token trees
+- animation timelines
+- arbitrary custom multi-segment SVG paths
+- real 3D geometry or physical material simulation
+- automatic browser form creation, event wiring or re-rendering
+- general-purpose loops, conditionals or arbitrary JavaScript
+
+32.18. Testing status
+
+The CORE repository contains automated regression tests for the implemented CXP and XOXE behavior. The GitHub Actions result is the source of truth for the current pass/fail count. Automated tests verify program behavior and generated markup; they do not prove identical visual rendering in every browser, operating system or device. Browser-level visual testing must be performed separately.
+
+32.19. Learning sequence
+
+1. Understand CXP, COXTEX and public content names.
+2. Create a basic txt.xtcr entry and import it from CORE.
+3. Enable XOXE CXP with import xoxe cxp.
+4. Practice typography, alignment, direction and spacing.
+5. Practice gradients, material treatments and shadows.
+6. Practice transforms, perspective and curved text.
+7. Learn local font imports and aliases.
+8. Learn typed inputs and restricted functions.
+9. Build the landing headline and product-card examples.
+10. Read the limitations before relying on any behavior in production.
+
+End of the English edition.
 AXT CORE
