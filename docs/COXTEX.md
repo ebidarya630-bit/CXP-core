@@ -1,55 +1,41 @@
-# COXTEX + CXP Integration
+# COXTEX Entry Format
 
-This document defines how COXTEX should report its work to CXP.
+COXTEX stores named text content in separate files so CORE source can request it by a stable name.
 
-## COXTEX file model
+## Physical file
 
-The source filename is always:
+Every entry uses the same filename:
 
-~~~text
+```text
 txt.xtcr
-~~~
+```
 
-Different COXTEX content files may share that filename when stored in separate directories. Each content entry has a programmer-chosen name without a file extension.
+Entries can live in different directories and still share that filename.
 
-Example content declaration:
+## Declaring a name
 
-~~~text
+The first non-empty, non-comment line must declare the public name:
+
+```text
 name = html txt
 
 Welcome to my website!
-# This is a COXTEX comment.
-~~~
+This text is provided by COXTEX.
+# This comment is ignored by the resolver.
+```
 
-A CORE source file requests the named content using the agreed import form:
+The content name is `html txt`. It is not the path and not the filename.
 
-~~~text
-import html txt
-~~~
+## Importing from CORE
 
-The content name (html txt) identifies the COXTEX content. It is not the physical filename.
+```xml
+<core>
+  import html txt
+</core>
+```
 
-## Suggested import stages
+The CORE host provides the directories to search. CXP finds the matching `txt.xtcr`, removes comment lines beginning with `#`, and returns the remaining text.
 
-For an import such as `import html txt`, COXTEX may report these stages:
+## Duplicate names
 
-1. **discover** — locate the content entry named `html txt`.
-2. **load** — read the corresponding `txt.xtcr` file.
-3. **parse** — interpret the content and ignore comment lines beginning with `#`.
-4. **resolve** — provide the resulting text to the requesting CORE source.
-5. **complete** — confirm that the import is ready for use.
-
-The stage list is descriptive. CXP must not assign arbitrary percentages to these stages.
-
-## Progress behavior
-
-- If COXTEX knows the number of files or content units to process, it can report completed and total units.
-- If the amount of work is not known, it reports the current stage with indeterminate progress.
-- If content is found and resolved successfully, the operation completes at 100%.
-- If the named content cannot be found or parsed, the operation fails and reports an error.
-
-## Important implementation boundary
-
-COXTEX reports its work. CXP calculates and presents progress. The CORE runtime connects the two.
-
-The final import syntax, path-resolution rules, and runtime callback names must be confirmed against the native CORE implementation before they are treated as executable language syntax.
+Two entries with the same declared name inside the supplied search roots are ambiguous. The resolver must report an error rather than silently selecting one.
