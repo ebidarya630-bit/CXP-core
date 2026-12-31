@@ -2,15 +2,16 @@ name = styled heading
 
 <xoxe>
   <text>
-    value = "AXT CORE"
-    font = "Arial"
-    size = 32px
-    weight = 700
-    stretch = 1.1
-    color = "#08FFC8"
+    value = "Build the future with AXT CORE"
+    font = Arial
+    size = 28px
+    weight = 500
+    color = "#E8F0F5"
     align = center
-    decoration = none
-    material = metallic
-    material-color = "#B8C2CC"
+    direction = ltr
+    line-height = 1.3
+
+    <word value="AXT" color="#08FFC8" weight="800" size="32px" />
+    <word value="CORE" material="metallic" material-color="#B8C2CC" weight="800" size="32px" />
   </text>
 </xoxe>
