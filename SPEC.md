@@ -1,93 +1,76 @@
 # CXP Specification
 
-**Project:** CXP-Core  
-**Ecosystem:** AXT CORE  
-**Purpose:** Named-text content exchange through COXTEX entries.
+CXP is AXT's advanced text-file system. Its purpose is to create, organize, resolve, process, and present professional text content.
 
-## XOXE name and pronunciation
+## 1. System components
 
-The official one-word pronunciation of **XOXE** is **کوکس**. Its Latin phonetic spelling is **COXE**. The name is spoken as a complete word, not letter by letter.
+- CXP: the overall advanced text-file system.
+- COXTEX: the named text-entry storage format and resolver.
+- XOXE CXP: the advanced text programming and rendering engine.
+- CORE: a separate language kernel. It parses CORE source and import declarations only.
 
-CXP defines the contract between a CORE source file and text content stored separately from that source.
+CXP and XOXE CXP are not enabled by adding import xoxe cxp to the CORE entry file. The host/runtime connects CORE import declarations to the independent CXP-core package.
 
-## 1. COXTEX entry
+## 2. COXTEX entry format
 
-A COXTEX entry is a UTF-8 text file whose physical filename is always:
+Every COXTEX entry is a UTF-8 text file physically named txt.xtcr.
 
-```text
-txt.xtcr
-```
+Its first non-empty, non-comment line declares the public name:
 
-The first non-empty, non-comment line must be a name declaration:
+    name = hero heading
 
-```text
-name = html txt
-```
+    Welcome to AXT.
 
-The declared name is the entry's public identifier. It is not derived from the directory name or physical filename.
+The public name is independent of the directory and filename. Comment lines whose first non-whitespace character is # are omitted from resolved content.
 
-## 2. Content body
+## 3. Resolution
 
-All lines after the declaration form the content body, except comment lines. A comment line is any line whose first non-whitespace character is `#`.
-
-Comment lines are omitted from the resolved content. Other lines, including blank lines, are preserved.
-
-## 3. Import request
-
-A CORE source requests a COXTEX entry by writing an import statement inside its `<core>` root:
-
-```xml
-<core>
-  import html txt
-</core>
-```
-
-The name is the complete remainder of the import line after the `import ` keyword. Names may contain spaces.
-
-## 4. Search and resolution
-
-The host provides an ordered list of search roots. The resolver recursively searches those roots for files named `txt.xtcr`.
+The host supplies allowed search roots. The resolver recursively searches for txt.xtcr entries.
 
 - Exactly one matching declared name: return its content.
-- No matching declared name: fail with a not-found error.
-- More than one matching declared name: fail with an ambiguity error.
+- No match: return CXP_NOT_FOUND.
+- Multiple matches: return CXP_AMBIGUOUS.
+- Missing or invalid name declarations: return a validation error.
 
-The resolver must not search outside the supplied roots, follow network locations, or infer names from paths.
+The resolver does not infer public names from directories.
 
-## 5. CORE integration boundary
+## 4. XOXE CXP ownership
 
-CORE owns parsing the import statements and invoking CXP. CXP owns the COXTEX entry format and name-resolution rules. The host owns the allowed search roots.
+Every XOXE section uses the same tags:
 
-The reference integration is implemented in the AXT CORE repository as `loadCore(source, { roots })`.
+    <xoxe>
+      section = cxp
+      ...
+    </xoxe>
 
-## 6. Versioning
+section identifies the owning section-specific kernel. The tag names remain the same for all sections.
 
-CXP format changes should be versioned. Changes to entry naming, comment handling, or import resolution that break existing content require a major version change.
+The official one-word pronunciation of XOXE is کوکس, with Latin phonetic spelling COXE.
 
-## 7. XOXE text styling extension
+## 5. Text processing model
 
-XOXE is the optional programming and execution engine for CXP. CXP/COXTEX remains the simple name-and-plain-text layer; XOXE owns the advanced text engine and its code-driven behavior. CORE enables it with the exact statement `import xoxe cxp`. This statement is an extension switch, not a request to resolve a COXTEX entry named "xoxe cxp".
+XOXE CXP processes text content and presentation. It intentionally does not provide general-purpose conditionals, loops, or arbitrary JavaScript. Function bodies are restricted to the supported set and update statements.
 
-XOXE defines typography, dimensions and stretch, alignment and direction, symbols and numeric formatting, solid and gradient colors, text decoration, outline and shadow, and material treatments.
+Character ranges are zero-based and end-exclusive, measured in grapheme clusters. A grapheme cluster may contain multiple Unicode code points, such as a joined emoji or a base character plus a combining mark.
 
-### 7.1 Local font imports
+Nested style elements form a style tree. Child styles inherit parent declarations and can override individual properties.
 
-Inside an `<xoxe>` block, a font file can be registered under an alias:
+## 6. Output and host responsibilities
 
-```text
-<xoxe>
-  import font "assets/fonts/AXT-Sans.woff2" as axt-sans
-  <text>
-    value = "AXT CORE"
-    font = axt-sans
-  </text>
-</xoxe>
-```
+XOXE CXP compiles text into HTML/SVG and returns metadata, CSS animation definitions, input declarations, and generated browser binding code. The host is responsible for placing the output in a document, including font-face CSS, and executing the generated binding script when interactive controls are used.
 
-The path is relative to an asset root explicitly supplied by the host. Supported formats are `.woff2`, `.woff`, `.ttf`, and `.otf`. Font aliases must be unique within the XOXE document and are referenced by the `font` property.
+## 7. Security
 
-The host must restrict resolution to approved local asset roots. Missing files, unsupported formats, duplicate aliases, and paths escaping those roots are errors. Remote font fetching is not part of this specification. Font imports reference project assets; they do not embed or copy font bytes into COXTEX content.
+- Text and attributes are HTML-escaped.
+- CSS values are validated before output.
+- Font paths must remain inside host-approved asset roots.
+- Font formats and file size are restricted.
+- XOXE function bodies do not execute arbitrary JavaScript.
 
-The detailed XOXE design is in [docs/XOXE-CXP.md](docs/XOXE-CXP.md).
+## 8. Rendering boundaries
 
-The CORE repository currently implements an initial XOXE compiler, safe runtime, validator, local font resolver, and HTML/SVG renderer for the documented subset. General control flow, arbitrary JavaScript, dynamic DOM event wiring, character-range selection, and full physical material simulation remain outside the current implementation.
+CSS transforms, perspective, and depth shadows provide visual 3D effects. They are not real 3D mesh geometry. Material presets are CSS visual treatments, not physical simulations. These limitations must be stated accurately.
+
+## 9. Versioning
+
+Breaking changes to COXTEX naming, comment handling, resolution behavior, or XOXE syntax require a major version change.
