@@ -66,7 +66,7 @@ CXP format changes should be versioned. Changes to entry naming, comment handlin
 
 ## 7. XOXE text styling extension
 
-XOXE is an optional authoring language for styling COXTEX text. CORE enables it with the exact statement `import xoxe cxp`. This statement is an extension switch, not a request to resolve a COXTEX entry named "xoxe cxp".
+XOXE is the optional programming and execution engine for CXP. CXP/COXTEX remains the simple name-and-plain-text layer; XOXE owns the advanced text engine and its code-driven behavior. CORE enables it with the exact statement `import xoxe cxp`. This statement is an extension switch, not a request to resolve a COXTEX entry named "xoxe cxp".
 
 XOXE defines typography, dimensions and stretch, alignment and direction, symbols and numeric formatting, solid and gradient colors, text decoration, outline and shadow, and material treatments.
 
@@ -90,4 +90,4 @@ The host must restrict resolution to approved local asset roots. Missing files, 
 
 The detailed XOXE design is in [docs/XOXE-CXP.md](docs/XOXE-CXP.md).
 
-The CORE integration recognizes the XOXE opt-in switch. A complete XOXE parser, validator, secure font-asset resolver, and renderer remain future implementation work and must not be represented as shipped functionality.
+The CORE repository currently implements an initial XOXE compiler, safe runtime, validator, local font resolver, and HTML/SVG renderer for the documented subset. General control flow, arbitrary JavaScript, dynamic DOM event wiring, character-range selection, and full physical material simulation remain outside the current implementation.
