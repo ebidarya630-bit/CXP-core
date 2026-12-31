@@ -1,3 +1,4 @@
+import { parseXOXE3D } from "./xoxe-3d.js";
 import { readFile, realpath, stat } from "node:fs/promises";
 import path from "node:path";
 
@@ -402,6 +403,7 @@ export function compileXOXE(source, options = {}) {
   const fontAliases = new Set(options.fontAliases ?? []);
   const values = options.values ?? Object.create(null);
   const outputs = [], inputs = [], functions = [], timelines = [];
+  const meshes = parseXOXE3D(source, { section });
   const inputNames = new Set(), functionNames = new Set(), timelineNames = new Set();
   for (const block of blocks) {
     const blockValues = assignments(block);
@@ -505,7 +507,7 @@ export function compileXOXE(source, options = {}) {
     timeline.frames.map(frame => frame.percent + "%{" + frame.css + "}").join("") + "}").join("\n");
   const html = [animationCss ? "<style>" + animationCss + "</style>" : "", inputHtml, outputs.map(o => o.html).join("\n")].filter(Boolean).join("\n");
   const browserScript = `(()=>{const root=document;root.addEventListener("input",e=>{const el=e.target;if(!el||!el.hasAttribute("data-xoxe-input"))return;const name=el.getAttribute("data-xoxe-input");const value=el.type==="checkbox"?el.checked:el.type==="number"?Number(el.value):el.value;root.querySelectorAll("[data-xoxe-bind]").forEach(node=>{if(node.getAttribute("data-xoxe-bind")===name)node.textContent=String(value)});root.dispatchEvent(new CustomEvent("xoxe:change",{detail:{name,value}}))})})();`;
-  return { section, html, outputs, inputs, functions, timelines, animations: timelines, animationCss, browserScript };
+  return { section, html, outputs, inputs, functions, timelines, animations: timelines, animationCss, browserScript, meshes };
 }
 
 export function renderXOXEText(source, options = {}) {
