@@ -196,4 +196,4 @@ Not yet implemented: arbitrary JavaScript execution, general-purpose control-flo
 
 ## Testing
 
-The current GitHub Actions run for CORE commit `cd0b1072c48382d9429caea71fb96c638fbdb41e` completed successfully with 26 tests passed and 0 failed. The automated tests verify compiler/runtime output and validation behavior. They do not replace visual browser testing across different browsers and devices.
+The CORE repository runs automated regression tests for the implemented CXP and XOXE behavior. Check the latest GitHub Actions run for the current pass/fail result; historical test counts are not treated as current results. The automated tests verify compiler/runtime output and validation behavior. They do not replace visual browser testing across different browsers and devices.
