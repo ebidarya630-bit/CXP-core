@@ -58,11 +58,11 @@ The same <xoxe>...</xoxe> tags are used across sections. The section = cxp decla
 
 General-purpose conditionals, loops and arbitrary JavaScript are intentionally excluded. They are not text-processing capabilities.
 
-Implementation boundary: current 3D transforms are CSS perspective/transform effects, not a WebGL mesh renderer. Material presets are visual CSS treatments, not physical material simulation. The compiler does not claim otherwise. Automated tests validate generated output and runtime behavior; they do not replace visual testing across browsers.
+Implementation boundary: 2D text effects use generated HTML/SVG/CSS. XOXE also supports real 3D text meshes through its optional Three.js adapter and physically based rendering (PBR) material presets. PBR describes surface appearance; it is not a physical simulation of liquid flow, deformation, or fracture. Automated tests validate generated output and runtime behavior; they do not replace visual testing across browsers.
 
 ## JavaScript API
 
-    import { resolveCXP, compileXOXE, runXOXE } from "@axt/cxp-core";
+    import { resolveCXP, compileXOXE, runXOXE } from "@ebidarya630-bit/coxtex-cxp";
 
     const text = await resolveCXP("hero heading", ["./content"]);
     const compiled = compileXOXE(text);
@@ -80,7 +80,7 @@ For detailed explanations, examples, and exercises, read the CXP learning guide 
 
 ## License
 
-A license has not yet been selected for this project.
+This project is released under the MIT License. See [LICENSE](./LICENSE).
 
 
 ## Real 3D text and PBR materials
@@ -107,7 +107,7 @@ XOXE CXP can now describe extruded 3D text meshes and compile them into validate
 ```
 
 ```js
-import { compileXOXE, createXOXE3D, mountXOXE3D } from "@axt/cxp-core";
+import { compileXOXE, createXOXE3D, mountXOXE3D } from "@ebidarya630-bit/coxtex-cxp";
 import * as THREE from "three";
 // Load a Three.js Font with FontLoader from three/addons/loaders/FontLoader.js.
 const compiled = compileXOXE(source);
