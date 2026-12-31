@@ -133,7 +133,7 @@ Material names are visual CSS treatments, not physical simulations.
 </text>
 ```
 
-Important implementation detail: the current parser emits each declared word/character token as a styled output fragment after the base text value. It does not yet search the base value and replace the matching occurrence in place. Character-range selection, all-occurrence matching, and nested styling are not yet implemented. This behavior is intentionally documented so the syntax is not mistaken for a complete inline text editor.
+Word declarations now find and style every standalone matching occurrence in the base text. Matching is case-sensitive and treats letters, numbers, and underscore as word characters. Character ranges use zero-based, end-exclusive UTF-16 string indexes. Ranges must remain inside the source text and cannot overlap. Nested token trees are not implemented.
 
 ### Local font imports
 
@@ -166,8 +166,50 @@ XOXE supports input declarations and a restricted function runtime. Function bod
 </xoxe>
 ```
 
-Input declarations do not automatically create browser controls, and state updates do not automatically trigger a browser re-render. The host is responsible for connecting these pieces to its interface.
+Input declarations compile to HTML text, number, and checkbox controls. The compileXOXE result includes a browserScript field. The host must execute this generated script once to update text nodes marked with bind and dispatch xoxe:change events. runXOXE exposes render(), a live html getter, and a live state getter so set/update changes can be rendered again. The generated browser script is restricted compiler output, not arbitrary user JavaScript.
 
+### Timelines and custom SVG paths
+
+```text
+<xoxe>
+  section = cxp
+  <timeline name="fade" duration="1.5s" timing="ease-in-out" iterations="2">
+    <keyframe at="0%" opacity="0" />
+    <keyframe at="100%" opacity="1" />
+  </timeline>
+  <text animation="fade">
+    value = "AXT CORE"
+  </text>
+  <text>
+    value = "Curved AXT"
+    path = "M 10 105 C 80 0 300 0 410 105"
+  </text>
+</xoxe>
+```
+
+Timeline names must be unique. Duration must be positive and use ms or s. Timing supports linear, ease, ease-in, ease-out, and ease-in-out. At least two unique keyframe percentages from 0% through 100% are required. The compiler emits CSS @keyframes. SVG path data is validated and limited to 2000 characters.
+
+### Character-range styling
+
+```text
+<text>
+  value = "ABCDE"
+  <char start="1" end="4" color="red" />
+</text>
+```
+
+Indexes are zero-based and end-exclusive, so BCD receives the style. Ranges cannot overlap or exceed the source text. Indexes are UTF-16 code units, not grapheme clusters.
+
+### Binding text to inputs
+
+```text
+<input name="headline" type="text" value="AXT" />
+<text bind="headline">
+  value = "$headline"
+</text>
+```
+
+The input name must exist in the same XOXE CXP compilation scope. The host executes the returned browserScript to wire browser input events to bound text nodes. The script dispatches an xoxe:change event containing name and value.
 ## JavaScript integration
 
 ```js
@@ -190,9 +232,11 @@ The host inserts returned HTML/SVG and font CSS into its output document. XOXE d
 
 ## Current implementation boundary
 
-Implemented in CORE: named COXTEX integration, XOXE section filtering, text compilation, supported typography and layout properties, transforms and path-based curves, gradient/material rendering, word/character token declarations, local font loading, style validation, input declarations, and restricted function state updates.
+Implemented in CORE: named COXTEX integration, XOXE section filtering, text compilation, supported typography and layout properties, transforms and SVG path curves, gradients/material treatments, in-place whole-word matching, character-range styling, local font loading, CSS animation timelines, generated browser input controls, browserScript input wiring, state updates and re-rendering, and validation.
 
-Not yet implemented: arbitrary JavaScript execution, general-purpose control-flow syntax, dynamic DOM event wiring, character-range selection, in-place word/character matching, nested style trees, animation timelines, custom multi-segment curve paths, and full physical material simulation. These must not be described as implemented until they are added and tested.
+Intentionally excluded from XOXE CXP: general-purpose conditionals, loops, and arbitrary JavaScript. These are not text capabilities. Function bodies remain restricted to set and update statements.
+
+Still outside this text engine: actual 3D mesh geometry, nested style trees, physical material simulation, and full grapheme-cluster-aware character indexing. CSS transforms are visual 3D effects, not true mesh geometry.
 
 ## Testing
 
