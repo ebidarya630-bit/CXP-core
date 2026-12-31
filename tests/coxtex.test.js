@@ -31,7 +31,10 @@ test("rejects missing declarations and missing names", async () => {
     await mkdir(path.join(root, "bad"));
     await writeFile(path.join(root, "bad", "txt.xtcr"), "# only a comment\nplain text");
     await assert.rejects(resolveCXP("bad", [root]), { code: "CXP_INVALID_NAME" });
-    await assert.rejects(resolveCXP("missing", [root]), { code: "CXP_NOT_FOUND" });
+    const empty = await mkdtemp(path.join(os.tmpdir(), "axt-coxtex-empty-"));
+    try {
+      await assert.rejects(resolveCXP("missing", [empty]), { code: "CXP_NOT_FOUND" });
+    } finally { await rm(empty, { recursive: true, force: true }); }
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 
