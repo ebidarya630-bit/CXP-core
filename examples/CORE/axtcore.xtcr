@@ -1,4 +1,6 @@
 <core>
+  import xoxe cxp
   import html txt
   import footer txt
+  import styled heading
 </core>
