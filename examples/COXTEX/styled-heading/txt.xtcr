@@ -1,0 +1,16 @@
+name = styled heading
+
+<xoxe>
+  <text>
+    value = "AXT CORE"
+    font = "Arial"
+    size = 32px
+    weight = 700
+    stretch = 1.1
+    color = "#08FFC8"
+    align = center
+    decoration = none
+    material = metallic
+    material-color = "#B8C2CC"
+  </text>
+</xoxe>
