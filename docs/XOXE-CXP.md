@@ -1,5 +1,7 @@
 # XOXE CXP
 
+For complete learning material, examples, tested capabilities, and current limitations, read and study [the CXP learning guide](../examples/COXTEX/cxp-learning-guide/txt.xtcr). The guide is the main plain-text learning resource for understanding CXP and XOXE CXP.
+
 XOXE is the programming and execution engine for the CXP text system. It is not merely a text-decoration add-on.
 
 ## Architecture boundary
@@ -10,14 +12,14 @@ XOXE is the programming and execution engine for the CXP text system. It is not 
 
 Enable the CXP XOXE extension from CORE:
 
-\`\`\`xml
+```xml
 <core>
   import xoxe cxp
   import heading txt
 </core>
-\`\`\`
+```
 
-The statement \`import xoxe cxp\` is an extension switch, not a COXTEX content import. Without it, COXTEX remains ordinary plain text.
+The statement `import xoxe cxp` is an extension switch, not a COXTEX content import. Without it, COXTEX remains ordinary plain text.
 
 ## Official name and pronunciation
 
@@ -27,30 +29,30 @@ The statement \`import xoxe cxp\` is an extension switch, not a COXTEX content i
 
 Every section uses the same opening and closing tags:
 
-\`\`\`text
+```text
 <xoxe>
   section = cxp
   ...
 </xoxe>
-\`\`\`
+```
 
-The \`section\` declaration tells the host which section-specific XOXE kernel owns the block. The tags themselves do not change between file types or sections.
+The `section` declaration tells the host which section-specific XOXE kernel owns the block. The tags themselves do not change between file types or sections.
 
 ## CXP plain content stays simple
 
 A basic COXTEX entry:
 
-\`\`\`text
+```text
 name = heading txt
 
 Build the future with AXT CORE.
-\`\`\`
+```
 
-The public name is declared by \`name = ...\`; the content is plain text. No XOXE code is needed unless advanced behavior or presentation is desired.
+The public name is declared by `name = ...`; the content is plain text. No XOXE code is needed unless advanced behavior or presentation is desired.
 
 ## XOXE text block
 
-\`\`\`text
+```text
 <xoxe>
   section = cxp
   <text>
@@ -68,11 +70,11 @@ The public name is declared by \`name = ...\`; the content is plain text. No XOX
     <word value="CORE" material="metallic" material-color="#B8C2CC" />
   </text>
 </xoxe>
-\`\`\`
+```
 
 ## Implemented engine capabilities in CORE
 
-The current CORE integration contains an initial XOXE compiler, safe runtime, style validator, local font loader, and HTML/SVG output generator.
+The current CORE integration contains an initial XOXE compiler, restricted runtime, style validator, local font loader, and HTML/SVG output generator.
 
 ### Typography and layout
 
@@ -83,20 +85,20 @@ The current CORE integration contains an initial XOXE compiler, safe runtime, st
 - Alignment and text direction
 - Outer margin and inner padding, including individual sides
 - Border radius, border, outline, text shadow, and box shadow
-- Decoration and decoration color
+- Text decoration
 
 ### Geometry, dimension, and depth
 
-- Independent horizontal and vertical scaling with \`scaleX\` and \`scaleY\`
-- Rotation with \`rotate\`, \`rotateX\`, \`rotateY\`, and \`rotateZ\`
-- Horizontal and vertical skew with \`skewX\` and \`skewY\`
+- Independent horizontal and vertical scaling with `scaleX` and `scaleY`
+- Rotation with `rotate`, `rotateX`, `rotateY`, and `rotateZ`
+- Horizontal and vertical skew with `skewX` and `skewY`
 - Perspective and depth-shadow effects
 - Path-based curved text using an SVG text path
-- Per-word transforms and curve declarations
+- Transform and curve declarations on word/character token tags
 
 Example:
 
-\`\`\`text
+```text
 <xoxe>
   section = cxp
   <text>
@@ -110,32 +112,32 @@ Example:
     <word value="DIMENSION" curve="42px" />
   </text>
 </xoxe>
-\`\`\`
+```
 
-\`curve\` produces curved text along a path. \`scaleX\` and \`scaleY\` control the two axes independently.
+`curve` produces curved text along an SVG path. `scaleX` and `scaleY` control the two axes independently. The 3D appearance is produced with CSS transforms and shadows, not a real 3D mesh.
 
 ### Gradients and material treatments
 
-- Linear, radial, and conic gradients
-- \`flat\`, \`metallic\`, \`glow\`, \`glass\`, \`liquid\`, \`wood\`, \`stone\`, \`paper\`, and \`fabric\`
+- Linear, radial, and conic CSS gradients
+- `flat`, `metallic`, `glow`, `glass`, `liquid`, `wood`, `stone`, `paper`, and `fabric`
 
-Material names are visual treatments, not physical simulations.
+Material names are visual CSS treatments, not physical simulations.
 
-### Word and character styling
+### Word and character token declarations
 
-\`\`\`text
+```text
 <text>
   value = "Build with AXT CORE"
   <word value="AXT" color="#08FFC8" weight="900" />
   <char value="C" rotate="-8deg" color="#ffffff" />
 </text>
-\`\`\`
+```
 
-The word and character declarations apply validated styles to their own token. Character-range selection and nested styling are not yet part of the current syntax.
+Important implementation detail: the current parser emits each declared word/character token as a styled output fragment after the base text value. It does not yet search the base value and replace the matching occurrence in place. Character-range selection, all-occurrence matching, and nested styling are not yet implemented. This behavior is intentionally documented so the syntax is not mistaken for a complete inline text editor.
 
 ### Local font imports
 
-\`\`\`text
+```text
 <xoxe>
   section = cxp
   import font "assets/fonts/AXT-Sans.woff2" as axt-sans
@@ -144,15 +146,15 @@ The word and character declarations apply validated styles to their own token. C
     font = axt-sans
   </text>
 </xoxe>
-\`\`\`
+```
 
-Supported formats: \`.woff2\`, \`.woff\`, \`.ttf\`, and \`.otf\`. The host supplies approved \`assetRoots\`. XOXE blocks path traversal and paths outside those roots, missing or ambiguous files, duplicate aliases, unsupported formats, and font files above 10 MiB. Font CSS is returned for the host to add to its document.
+Supported formats: `.woff2`, `.woff`, `.ttf`, and `.otf`. The host supplies approved `assetRoots`. XOXE blocks path traversal and paths outside those roots, missing or ambiguous files, duplicate aliases, unsupported formats, and font files above 10 MiB. Font CSS is returned for the host to add to its document.
 
 ### Inputs, functions, and updates
 
-XOXE supports typed input declarations and a restricted function runtime. Function bodies currently accept \`set\` and \`update\` statements. A variable can be referenced with \`$name\`. Arbitrary JavaScript is never evaluated.
+XOXE supports input declarations and a restricted function runtime. Function bodies currently accept `set` and `update` statements. A value can be referenced with `$name`. Arbitrary JavaScript is never evaluated.
 
-\`\`\`text
+```text
 <xoxe>
   section = cxp
   <input name="headline" type="text" value="AXT" />
@@ -162,11 +164,13 @@ XOXE supports typed input declarations and a restricted function runtime. Functi
     update status = ready
   </function>
 </xoxe>
-\`\`\`
+```
+
+Input declarations do not automatically create browser controls, and state updates do not automatically trigger a browser re-render. The host is responsible for connecting these pieces to its interface.
 
 ## JavaScript integration
 
-\`\`\`js
+```js
 import { loadCore, compileXOXE, runXOXE } from "@axt/core";
 
 const project = await loadCore(source, {
@@ -180,12 +184,16 @@ project.xoxe.css; // font-face CSS
 
 const runtime = runXOXE(project.imports["heading txt"]);
 runtime.call("revise", { next: "AXT CORE" });
-\`\`\`
+```
 
-The host inserts returned HTML/SVG and font CSS into its output document. XOXE does not access the network or arbitrary filesystem locations.
+The host inserts returned HTML/SVG and font CSS into its output document. XOXE does not execute arbitrary JavaScript from XOXE function bodies.
 
 ## Current implementation boundary
 
-Implemented in CORE: named COXTEX integration, XOXE section filtering, text compilation, supported typography and layout properties, transforms and path-based curves, gradient/material rendering, word/character token styles, local font loading, safe style validation, typed input declarations, and restricted function state updates.
+Implemented in CORE: named COXTEX integration, XOXE section filtering, text compilation, supported typography and layout properties, transforms and path-based curves, gradient/material rendering, word/character token declarations, local font loading, style validation, input declarations, and restricted function state updates.
 
-Not yet implemented: arbitrary JavaScript execution, general-purpose control-flow syntax, dynamic DOM event wiring, character-range selection, nested style trees, animation timelines, and full physical material simulation. These must not be described as implemented until they are added and tested.
+Not yet implemented: arbitrary JavaScript execution, general-purpose control-flow syntax, dynamic DOM event wiring, character-range selection, in-place word/character matching, nested style trees, animation timelines, custom multi-segment curve paths, and full physical material simulation. These must not be described as implemented until they are added and tested.
+
+## Testing
+
+The current GitHub Actions run for CORE commit `cd0b1072c48382d9429caea71fb96c638fbdb41e` completed successfully with 26 tests passed and 0 failed. The automated tests verify compiler/runtime output and validation behavior. They do not replace visual browser testing across different browsers and devices.
