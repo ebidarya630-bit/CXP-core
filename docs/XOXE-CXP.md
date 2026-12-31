@@ -1,163 +1,191 @@
-# XOXE for CXP
+# XOXE CXP
 
-XOXE is the text styling language used by CXP. COXTEX remains the content container; XOXE is an optional authoring layer for defining how text should look.
+XOXE is the programming and execution engine for the CXP text system. It is not merely a text-decoration add-on.
 
-## Official pronunciation
+## Architecture boundary
 
-**XOXE** is pronounced as one complete English-style word: **کوکس**. Its Latin phonetic spelling is **COXE**. Do not pronounce the name by spelling out the individual letters X-O-X-E. This pronunciation is the official reading used throughout AXT CORE and CXP documentation.
+- **CXP / COXTEX** is the simple content layer. It declares the public content name and stores plain text. Ordinary content needs no styling or programming code.
+- **XOXE CXP** is the engine and programming layer. It owns parsing, inputs, tags, functions, state updates, validation, font loading, text layout, effects, and rendered output.
+- **XOXT** is the section-kernel concept. Each section can have a section-specific kernel and command set. This document describes the CXP specialization; it does not claim that a universal XOXT runtime exists.
 
-Enable the authoring layer from CORE with:
+Enable the CXP XOXE extension from CORE:
 
-```xml
+\`\`\`xml
 <core>
   import xoxe cxp
   import heading txt
 </core>
-```
+\`\`\`
 
-Without `import xoxe cxp`, COXTEX entries are ordinary text. The import explicitly opts the project into XOXE syntax.
+The statement \`import xoxe cxp\` is an extension switch, not a COXTEX content import. Without it, COXTEX remains ordinary plain text.
 
-## XOXT concept
+## Official name and pronunciation
 
-XOXT is the shared kernel concept for individual AXT language sections. Each section can have its own XOXT-based command set and capabilities. CORE and CXP/XOXE are separate sections; this document defines the XOXE commands for CXP and does not claim that a universal XOXT runtime has already been implemented.
+**XOXE** is pronounced as one complete word: **کوکس**. Its Latin phonetic spelling is **COXE**. Do not spell the letters out separately.
 
-## First XOXE text block
+## Ownership marker and common tags
 
-A COXTEX file still uses the required physical filename `txt.xtcr` and internal `name` declaration. Its body can contain an XOXE block. The opening and closing tags are always `<xoxe>` and `</xoxe>`; the `section = cxp` declaration inside the block identifies which section-specific XOXE kernel owns it. This marker is independent of the physical file extension, so the same outer tags can be used in other file types with another section marker.
+Every section uses the same opening and closing tags:
 
-```text
+\`\`\`text
+<xoxe>
+  section = cxp
+  ...
+</xoxe>
+\`\`\`
+
+The \`section\` declaration tells the host which section-specific XOXE kernel owns the block. The tags themselves do not change between file types or sections.
+
+## CXP plain content stays simple
+
+A basic COXTEX entry:
+
+\`\`\`text
 name = heading txt
 
+Build the future with AXT CORE.
+\`\`\`
+
+The public name is declared by \`name = ...\`; the content is plain text. No XOXE code is needed unless advanced behavior or presentation is desired.
+
+## XOXE text block
+
+\`\`\`text
 <xoxe>
   section = cxp
   <text>
-    value = "AXT CORE"
-    font = "Arial"
-    size = 32px
-    weight = 700
-    stretch = 1.1
+    value = "Build the future with AXT CORE"
+    font = Arial
+    size = 30px
+    weight = 800
     color = "#08FFC8"
     align = center
-    decoration = none
+    direction = ltr
+    letter-spacing = 1px
+    word-spacing = 3px
+    line-height = 1.3
+    <word value="AXT" color="#08FFC8" weight="900" />
+    <word value="CORE" material="metallic" material-color="#B8C2CC" />
   </text>
 </xoxe>
-```
+\`\`\`
 
-## Importing local font files
+## Implemented engine capabilities in CORE
 
-XOXE supports named font imports from files inside the host project's permitted asset roots. Declare font imports inside the `<xoxe>` block, then use the alias as the `font` value:
+The current CORE integration contains an initial XOXE compiler, safe runtime, style validator, local font loader, and HTML/SVG output generator.
 
-```text
-name = branded heading
+### Typography and layout
 
+- Font family and imported font aliases
+- Font size, weight, italic, and stretch
+- Text color, background, opacity, and text transform
+- Letter spacing, word spacing, and line height
+- Alignment and text direction
+- Outer margin and inner padding, including individual sides
+- Border radius, border, outline, text shadow, and box shadow
+- Decoration and decoration color
+
+### Geometry, dimension, and depth
+
+- Independent horizontal and vertical scaling with \`scaleX\` and \`scaleY\`
+- Rotation with \`rotate\`, \`rotateX\`, \`rotateY\`, and \`rotateZ\`
+- Horizontal and vertical skew with \`skewX\` and \`skewY\`
+- Perspective and depth-shadow effects
+- Path-based curved text using an SVG text path
+- Per-word transforms and curve declarations
+
+Example:
+
+\`\`\`text
+<xoxe>
+  section = cxp
+  <text>
+    value = "AXT DIMENSION"
+    size = 34px
+    perspective = 700px
+    rotatex = 18deg
+    rotatey = -12deg
+    depth = 5px
+    scaleX = 1.15
+    <word value="DIMENSION" curve="42px" />
+  </text>
+</xoxe>
+\`\`\`
+
+\`curve\` produces curved text along a path. \`scaleX\` and \`scaleY\` control the two axes independently.
+
+### Gradients and material treatments
+
+- Linear, radial, and conic gradients
+- \`flat\`, \`metallic\`, \`glow\`, \`glass\`, \`liquid\`, \`wood\`, \`stone\`, \`paper\`, and \`fabric\`
+
+Material names are visual treatments, not physical simulations.
+
+### Word and character styling
+
+\`\`\`text
+<text>
+  value = "Build with AXT CORE"
+  <word value="AXT" color="#08FFC8" weight="900" />
+  <char value="C" rotate="-8deg" color="#ffffff" />
+</text>
+\`\`\`
+
+The word and character declarations apply validated styles to their own token. Character-range selection and nested styling are not yet part of the current syntax.
+
+### Local font imports
+
+\`\`\`text
 <xoxe>
   section = cxp
   import font "assets/fonts/AXT-Sans.woff2" as axt-sans
-
   <text>
-    value = "Welcome to AXT"
+    value = "AXT CORE"
     font = axt-sans
-    size = 32px
-    weight = 700
   </text>
 </xoxe>
-```
+\`\`\`
 
-The path is relative to the project asset root supplied by the host, not to an arbitrary machine location. The host must resolve it only inside explicitly allowed asset roots. A path that escapes those roots, is missing, or cannot be read must produce a clear error. XOXE must not fetch remote fonts or silently fall back to an unrelated file.
+Supported formats: \`.woff2\`, \`.woff\`, \`.ttf\`, and \`.otf\`. The host supplies approved \`assetRoots\`. XOXE blocks path traversal and paths outside those roots, missing or ambiguous files, duplicate aliases, unsupported formats, and font files above 10 MiB. Font CSS is returned for the host to add to its document.
 
-Supported font file formats:
-- `.woff2`
-- `.woff`
-- `.ttf`
-- `.otf`
+### Inputs, functions, and updates
 
-Rules:
-1. Each imported font has one explicit alias introduced by `as`.
-2. The alias is used as the value of `font`, for example `font = axt-sans`.
-3. Import aliases must be unique within the XOXE document.
-4. Font paths must be quoted and use project-relative paths.
-5. The host is responsible for making the resolved font asset available to the renderer.
-6. A font import does not embed or copy the font into the COXTEX text; it references the project asset.
-7. Built-in/system font family names may still be used directly without an import.
+XOXE supports typed input declarations and a restricted function runtime. Function bodies currently accept \`set\` and \`update\` statements. A variable can be referenced with \`$name\`. Arbitrary JavaScript is never evaluated.
 
-## Initial property groups
-
-### Typography
-- `font`: built-in font family name or imported font alias
-- `size`: text size with an explicit unit
-- `weight`: numeric font weight
-- `stretch`: horizontal text scale
-- `italic`: italic toggle
-- `line-height`: line spacing
-- `letter-spacing`: character spacing
-- `align`: left, center, right, or justify
-- `direction`: ltr, rtl, or auto
-
-### Color and material
-- `color`: solid color
-- `gradient`: linear or radial color gradient
-- `material`: flat, liquid, metallic, wood, glass, stone, paper, fabric, or glow
-- `material-color`: base tint for a material
-- `texture`: named or referenced texture
-- `opacity`: 0 through 1
-
-### Shape and decoration
-- `decoration`: none, underline, overline, or line-through
-- `decoration-color`: decoration color
-- `outline`: text outline
-- `shadow`: text shadow
-- `transform`: uppercase, lowercase, or capitalize
-- `symbol`: symbol handling
-- `numeric-style`: decimal, grouped, or custom
-
-## Per-word styling
-
-A `<word>` declaration styles a matching whole-word token inside the parent text value. Multiple words can each have independent overrides; properties not specified on a word inherit visually from the parent text style.
-
-```text
+\`\`\`text
 <xoxe>
   section = cxp
-  <text>
-    value = "Welcome to AXT CORE"
-    font = Arial
-    size = 20px
-    color = "#eeeeee"
-
-    <word value="AXT" font="axt-sans" color="#08FFC8" weight="700" />
-    <word value="CORE" color="#ffffff" material="metallic" />
-  </text>
+  <input name="headline" type="text" value="AXT" />
+  <input name="edition" type="number" value="1" />
+  <function name="revise" params="next">
+    set headline = $next
+    update status = ready
+  </function>
 </xoxe>
-```
+\`\`\`
 
-The current renderer supports font, size, weight, italic, color, background, letter-spacing, line-height, decoration, opacity, stretch, and metallic/glow material treatments on individual words. It escapes text and validates values before producing HTML. Whole-word matching is case-sensitive and does not yet support character ranges or nested styles.
+## JavaScript integration
 
-With the JavaScript CORE loader, rendered output is available in `result.rendered[contentName]`; generated font-face CSS is in `result.xoxe.css`.
+\`\`\`js
+import { loadCore, compileXOXE, runXOXE } from "@axt/core";
 
-## Material examples
+const project = await loadCore(source, {
+  roots: ["./content"],
+  assetRoots: ["./project"]
+});
 
-```text
-material = liquid
-material-color = "#08FFC8"
-```
+project.imports["heading txt"]; // plain source content
+project.rendered["heading txt"]; // compiled HTML/SVG
+project.xoxe.css; // font-face CSS
 
-```text
-material = metallic
-material-color = "#B8C2CC"
-```
+const runtime = runXOXE(project.imports["heading txt"]);
+runtime.call("revise", { next: "AXT CORE" });
+\`\`\`
 
-```text
-material = wood
-material-color = "#8B5A2B"
-texture = oak
-```
+The host inserts returned HTML/SVG and font CSS into its output document. XOXE does not access the network or arbitrary filesystem locations.
 
-Material names describe visual treatments, not guaranteed physical simulation. Liquid, metal, wood, glass, and other looks are rendering styles.
+## Current implementation boundary
 
-## Rules
+Implemented in CORE: named COXTEX integration, XOXE section filtering, text compilation, supported typography and layout properties, transforms and path-based curves, gradient/material rendering, word/character token styles, local font loading, safe style validation, typed input declarations, and restricted function state updates.
 
-1. XOXE is opt-in through the exact CORE statement `import xoxe cxp`.
-2. XOXE belongs to CXP text authoring, not to the CORE kernel.
-3. COXTEX's `name = ...` declaration remains unchanged.
-4. Plain text remains valid. XOXE is not mandatory for ordinary text.
-5. Values must be explicit and predictable; unknown properties should be reported rather than silently reinterpreted.
-6. The current CORE implementation includes a local font loader, safe font path resolution, style validation, and an HTML renderer for the supported text and per-word properties. Unsupported material treatments remain errors until their renderer is implemented.
+Not yet implemented: arbitrary JavaScript execution, general-purpose control-flow syntax, dynamic DOM event wiring, character-range selection, nested style trees, animation timelines, and full physical material simulation. These must not be described as implemented until they are added and tested.
