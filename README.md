@@ -81,7 +81,7 @@ Supported file formats: `.woff2`, `.woff`, `.ttf`, and `.otf`. Use the alias in 
 
 ## Testing
 
-The current CORE GitHub Actions run for commit `cd0b1072c48382d9429caea71fb96c638fbdb41e` completed successfully: 26 tests passed and 0 failed.
+The CORE repository runs automated regression tests for the implemented CXP and XOXE behavior. The current pass/fail result must be read from the latest GitHub Actions run; this document does not freeze a historical test count.
 
 The tests cover the current compiler/runtime behavior, including COXTEX resolution, typography, spacing, gradients, materials, transforms, curved text, font loading, validation, inputs, and restricted functions. Automated tests of generated markup do not replace visual browser testing.
 
