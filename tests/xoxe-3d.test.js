@@ -80,3 +80,80 @@ test("createXOXE3D rejects missing Three.js or font runtime", () => {
   assert.throws(() => createXOXE3D({}, {}, descriptor), { code: "XOXE_3D_THREE_REQUIRED" });
   assert.throws(() => createXOXE3D({ Group() {} }, {}, descriptor), { code: "XOXE_3D_THREE_REQUIRED" });
 });
+
+
+test("mountXOXE3D creates a lit WebGL scene and disposes resources", async () => {
+  const { mountXOXE3D } = await import("../src/index.js");
+  class Group {
+    constructor() {
+      this.children = [];
+      this.position = { set() {} };
+      this.rotation = { set() {} };
+      this.scale = { set() {} };
+      this.userData = {};
+    }
+    add(child) { this.children.push(child); }
+    traverse(callback) { callback(this); for (const child of this.children) callback(child); }
+  }
+  class Geometry {
+    constructor() { this.boundingBox = { min: { x: 0, y: 0, z: 0 }, max: { x: 1, y: 1, z: 1 } }; }
+    computeVertexNormals() {}
+    computeBoundingBox() {}
+    translate() {}
+    dispose() { this.disposed = true; }
+  }
+  class Material {
+    constructor(options) { this.options = options; }
+    dispose() { this.disposed = true; }
+  }
+  class Mesh {
+    constructor(geometry, material) { this.geometry = geometry; this.material = material; }
+  }
+  class Scene { constructor() { this.children = []; } add(value) { this.children.push(value); } }
+  class Camera {
+    constructor() { this.position = { set() {} }; }
+    lookAt() {}
+    updateProjectionMatrix() {}
+  }
+  class Light { constructor() { this.position = { set() {} }; } }
+  class Renderer {
+    constructor() { this.domElement = { remove() { this.removed = true; } }; this.shadowMap = {}; this.renderCount = 0; }
+    setPixelRatio() {}
+    setSize() {}
+    render() { this.renderCount++; }
+    dispose() { this.disposed = true; }
+  }
+  class Observer {
+    constructor(callback) { this.callback = callback; }
+    observe() {}
+    disconnect() { this.disconnected = true; }
+  }
+  const view = {
+    devicePixelRatio: 2,
+    ResizeObserver: Observer,
+    addEventListener() {},
+    removeEventListener() {}
+  };
+  const container = {
+    clientWidth: 480,
+    clientHeight: 240,
+    children: [],
+    ownerDocument: { defaultView: view },
+    appendChild(node) { this.children.push(node); }
+  };
+  const THREE = {
+    Group, ExtrudeGeometry: Geometry, MeshPhysicalMaterial: Material, Mesh,
+    Scene, Color: class { constructor(value) { this.value = value; } },
+    PerspectiveCamera: Camera, AmbientLight: Light, DirectionalLight: Light,
+    WebGLRenderer: Renderer, DoubleSide: 2
+  };
+  const descriptor = parseXOXE3D(source('<mesh text="AXT" font="axt" material="ceramic" />'))[0];
+  const mounted = mountXOXE3D(container, THREE, { generateShapes: () => [{}] }, descriptor);
+  assert.equal(container.children.length, 1);
+  assert.equal(mounted.scene.children.length, 3 + 1);
+  assert.equal(mounted.renderer.renderCount, 1);
+  mounted.dispose();
+  assert.equal(mounted.renderer.disposed, true);
+  assert.equal(mounted.object.children[0].geometry.disposed, true);
+  assert.equal(mounted.object.children[0].material.disposed, true);
+});
