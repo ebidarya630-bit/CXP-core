@@ -1250,7 +1250,7 @@ const compiled = compileXOXE(source, {
 - رفتار بخش ناشناخته و خروجی خالی
 - واحدهای معتبر و نامعتبر curve
 
-نتیجه نهایی این آزمون‌ها باید از اجرای GitHub Actions خوانده شود. تا پایان اجرای workflow، تعداد تست‌های موفق جدید را قطعی اعلام نکنید.
+نتیجه نهایی مجموعه آزمون‌ها در اجرای موفق GitHub Actions ثبت شده است: ۶۵ آزمون موفق و صفر ناموفق. این مجموعه شامل آزمون قابلیت‌های قبلی و قابلیت‌های جدید timeline، مسیر SVG، محدوده کاراکتر، تطبیق کلمات، کنترل‌های ورودی و رندر مجدد است.
 
 ۳۳.۶. قابلیت‌های تازه پیاده‌سازی‌شده و رسمی
 
@@ -1718,7 +1718,7 @@ Remaining implementation boundaries:
 - General-purpose loops, conditionals and arbitrary JavaScript are intentionally excluded from XOXE CXP. They are not text capabilities.
 32.18. Testing status
 
-The latest successful CORE GitHub Actions run for commit 1bd04d5d3e9a5d972b48f41f3a5e7b2f65221ecb passed 57 automated tests with 0 failures. The tests cover the implemented CXP and XOXE behavior, including the documented style properties, materials, transforms, curves, fonts, inputs, functions and validation boundaries. Automated tests verify program behavior and generated markup; they do not prove identical visual rendering in every browser, operating system or device. Browser-level visual testing must be performed separately.
+The latest successful CORE GitHub Actions run for commit 9a05b2e83b5d7e26cbaa61496055bb265958997a passed 65 automated tests with 0 failures. The tests cover the implemented CXP and XOXE behavior, including typography, materials, transforms, custom SVG paths, animation timelines, word matching, character ranges, fonts, browser input output, state re-rendering, functions and validation boundaries. Automated tests verify program behavior and generated markup; they do not prove identical visual rendering in every browser, operating system or device. Browser-level visual testing must be performed separately.
 
 32.19. Learning sequence
 
