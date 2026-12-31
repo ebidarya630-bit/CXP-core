@@ -363,7 +363,7 @@ test("character ranges count grapheme clusters, including joined emoji and combi
     section = cxp
     <text>
       value = "A👨‍👩‍👧‍👦Z"
-      <char start="1" end="3" />
+      <char start="1" end="4" />
     </text>
   </xoxe>`), { code: "XOXE_INVALID_RANGE" });
 });
