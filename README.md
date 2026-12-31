@@ -81,3 +81,41 @@ For detailed explanations, examples, and exercises, read the CXP learning guide 
 ## License
 
 A license has not yet been selected for this project.
+
+
+## Real 3D text and PBR materials
+
+XOXE CXP can now describe extruded 3D text meshes and compile them into validated mesh descriptors. The runtime adapter creates actual Three.js `ExtrudeGeometry` meshes and `MeshPhysicalMaterial` surfaces. Three.js is injected by the host rather than bundled as a mandatory dependency.
+
+```text
+<xoxe>
+  section = cxp
+  <mesh
+    id="axt-logo"
+    text="AXT"
+    font="axt-display"
+    size="1.4"
+    depth="0.32"
+    bevel="0.035"
+    material="metal"
+    color="#08FFC8"
+    roughness="0.22"
+    metalness="0.95"
+    rotation="0, -12, 0"
+  />
+</xoxe>
+```
+
+```js
+import { compileXOXE, createXOXE3D, mountXOXE3D } from "@axt/cxp-core";
+import * as THREE from "three";
+// Load a Three.js Font with FontLoader from three/addons/loaders/FontLoader.js.
+const compiled = compileXOXE(source);
+const descriptor = compiled.meshes[0];
+const object3D = createXOXE3D(THREE, loadedFont, descriptor);
+const mounted = mountXOXE3D(container, THREE, loadedFont, descriptor);
+```
+
+Supported PBR presets: `standard`, `metal`, `glass`, `stone`, `wood`, `ceramic`, `fabric`, and `liquid`. Presets set physically based roughness, metalness, transmission, clearcoat, sheen and index-of-refraction parameters where appropriate. Optional texture maps can be supplied through `materialMaps`. Glass and liquid benefit from an environment map and a renderer configured for transmission.
+
+The host supplies Three.js and a loaded font. `mountXOXE3D` creates a lit WebGL scene, sizes it to the container, observes resize changes, and returns a disposable renderer handle. Call `dispose()` when the view is removed.
