@@ -1,7 +1,7 @@
 {
   "name": "@axt/cxp-core",
   "version": "0.1.0",
-  "description": "AXT CXP core with COXTEX resolution and the independent XOXE CXP text engine",
+  "description": "AXT CXP core with COXTEX resolution and the independent XOXE CXP advanced text engine",
   "type": "module",
   "engines": { "node": ">=20" },
   "exports": {
