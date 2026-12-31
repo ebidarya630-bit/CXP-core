@@ -352,7 +352,7 @@ function renderInline(baseText, inner, fontAliases, pathPrefix = "xoxe-inline") 
   for (const item of chars) {
     const attrs = item.attrs;
     if (attrs.start !== undefined || attrs.end !== undefined) {
-      if (!/^(?:0|[1-9]\\d*)$/.test(attrs.start || "") || !/^(?:0|[1-9]\\d*)$/.test(attrs.end || "")) {
+      if (!/^(?:0|[1-9]\d*)$/.test(attrs.start || "") || !/^(?:0|[1-9]\d*)$/.test(attrs.end || "")) {
         throw new XOXEError("Character ranges need non-negative grapheme indexes start and end.", "XOXE_INVALID_RANGE");
       }
       const startIndex = Number(attrs.start), endIndex = Number(attrs.end);
