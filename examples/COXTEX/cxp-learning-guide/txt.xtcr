@@ -1252,30 +1252,60 @@ const compiled = compileXOXE(source, {
 
 نتیجه نهایی این آزمون‌ها باید از اجرای GitHub Actions خوانده شود. تا پایان اجرای workflow، تعداد تست‌های موفق جدید را قطعی اعلام نکنید.
 
-۳۳.۶. آزمون مرز قابلیت‌های طراحی‌شده ولی غیررسمی
+۳۳.۶. قابلیت‌های تازه پیاده‌سازی‌شده و رسمی
 
-برای اینکه قابلیت‌های پیشنهادی با قابلیت‌های آماده اشتباه گرفته نشوند، هشت آزمون مرزی به tests/core.test.js افزوده شد. این آزمون‌ها عمداً بررسی می‌کنند که موتور فعلی چه چیزی را اجرا نمی‌کند:
+در نسخه جدید XOXE CXP، قابلیت‌های زیر به موتور اضافه شده‌اند:
 
-۱. Timeline و Keyframe: بلوک timeline و keyframe به انیمیشن قابل اجرا تبدیل نمی‌شوند و خروجی دارای animation یا keyframes تولید نمی‌شود.
-۲. مسیر SVG چندبخشی: ویژگی path به مسیر دلخواه تبدیل نمی‌شود؛ curve همچنان فقط مسیر درجه‌دو ثابت خودش را تولید می‌کند.
-۳. محدوده کاراکتر: ویژگی‌های start و end در char محدوده‌ای از متن اصلی را انتخاب نمی‌کنند.
-۴. جایگزینی کلمه: word متن اصلی را جست‌وجو و جایگزین نمی‌کند؛ قطعه مستقل تولید می‌کند.
-۵. فرم مرورگر: input فقط در خروجی کامپایلر به‌صورت metadata ثبت می‌شود و عنصر HTML input یا form ساخته نمی‌شود.
-۶. رندر مجدد: تغییر state با set و update، HTML قبلی را خودکار دوباره تولید نمی‌کند.
-۷. شرط، حلقه و JavaScript: دستورهای if، for، while، return و JavaScript دلخواه در runtime محدود تابع پذیرفته نمی‌شوند و خطای XOXE_UNSUPPORTED_STATEMENT می‌دهند.
-۸. هندسه سه‌بعدی: rotateX، rotateY، perspective و depth فقط CSS تولید می‌کنند؛ هندسه mesh یا مدل سه‌بعدی ساخته نمی‌شود.
+۱. Timeline و Keyframe:
+<timeline name="fade" duration="1.5s" timing="ease-in-out" iterations="2">
+  <keyframe at="0%" opacity="0" />
+  <keyframe at="100%" opacity="1" />
+</timeline>
+<text animation="fade">
+  value = "AXT CORE"
+</text>
 
-نکته مهم: بعضی ساختارهای ناشناخته مانند timeline یا ویژگی‌های path و start/end ممکن است در نسخه فعلی نادیده گرفته شوند، نه اینکه خطای واضح بدهند. بنابراین نباید آن‌ها را در پروژه واقعی به‌عنوان قابلیت پشتیبانی‌شده به کار برد. یکی از کارهای آینده، تشخیص و ردکردن ساختارهای ناشناخته است تا خطای خاموش رخ ندهد.
+Timeline باید نام یکتا، مدت معتبر، timing پشتیبانی‌شده و حداقل دو keyframe با درصدهای یکتا بین ۰ تا ۱۰۰ داشته باشد. خروجی CSS شامل @keyframes و animation است. مقدار iterations می‌تواند عدد مثبت یا infinite باشد.
 
-نتیجه آزمون:
-- ۸ آزمون مرزی جدید
-- ۶۵ آزمون خودکار در مجموع
-- ۶۵ موفق
-- صفر ناموفق
-- اجرای موفق GitHub Actions برای commit: 036372e74c4c96d020d25946c406c049e49cf67e
+۲. مسیر SVG دلخواه:
+<text>
+  value = "AXT"
+  path = "M 10 105 C 80 0 300 0 410 105"
+</text>
+ویژگی path مسیر SVG را می‌پذیرد و برای متن خمیده استفاده می‌کند. مسیر باید از دستورهای مسیر SVG پشتیبانی‌شده و داده عددی تشکیل شود؛ مسیرهای بیش از ۲۰۰۰ کاراکتر یا شامل CSS/HTML رد می‌شوند. مسیر معتبر به SVG textPath داده می‌شود.
 
-این آزمون‌ها اثبات می‌کنند قابلیت‌های بالا در موتور فعلی پیاده‌سازی نشده‌اند؛ آن‌ها قابلیت‌های جدید را فعال یا رسمی نمی‌کنند.
+۳. انتخاب محدوده کاراکتر:
+<text>
+  value = "ABCDE"
+  <char start="1" end="4" color="red" />
+</text>
+اندیس‌ها صفرمبنا هستند و end انحصاری است؛ در مثال، BCD استایل می‌گیرد. محدوده باید داخل متن باشد و محدوده‌ها نباید هم‌پوشانی داشته باشند. انتخاب براساس اندیس رشته JavaScript انجام می‌شود، یعنی واحدهای UTF-16، نه الزاماً خوشه‌های گرافیمی حروف فارسی یا ایموجی.
 
+۴. جایگزینی و استایل‌دهی کلمات:
+<text>
+  value = "AXT makes AXT"
+  <word value="AXT" color="#08FFC8" weight="900" />
+</text>
+تمام رخدادهای مستقل کلمه پیدا می‌شوند و استایل می‌گیرند. تطبیق مرز کلمه با حروف، اعداد و زیرخط انجام می‌شود؛ تطبیق به بزرگی و کوچکی حروف حساس است.
+
+۵. کنترل‌های ورودی HTML:
+<input name="headline" type="text" value="AXT" />
+<input name="enabled" type="boolean" value="true" />
+<text bind="headline">
+  value = "AXT"
+</text>
+ورودی‌های text، number و boolean به کنترل HTML تبدیل می‌شوند. نام ورودی باید یکتا و معتبر باشد. خروجی compileXOXE علاوه بر HTML، browserScript را برمی‌گرداند. میزبان باید browserScript را یک‌بار در صفحه اجرا کند تا تغییر ورودی، متن‌های دارای bind متناظر را به‌روزرسانی کند و رویداد xoxe:change را منتشر کند. این اسکریپت JavaScript داخلی و محدود تولیدشده توسط کامپایلر است، نه اجرای JavaScript دلخواه کاربر.
+
+۶. رندر مجدد state:
+در runXOXE، تابع render() خروجی تازه را بر اساس state فعلی می‌سازد. پس از اجرای set یا update، ویژگی html به‌صورت getter خروجی تازه را برمی‌گرداند و state نیز مقدار جدید را نشان می‌دهد. مقدار متن متصل‌شده باید با bind و value = "$name" به ورودی تعریف‌شده وصل شود.
+
+۷. مسیر توسعه سه‌بعدی:
+قابلیت‌های rotateX، rotateY، perspective و depth همچنان افکت‌های CSS هستند. تولید mesh سه‌بعدی واقعی هنوز جزو موتور نیست و نباید با این افکت‌ها اشتباه گرفته شود. CXP در این نسخه روی طراحی متن و خروجی وب تمرکز دارد.
+
+شرط‌ها و حلقه‌ها:
+if، for، while و حلقه‌های عمومی عمداً جزو XOXE CXP نیستند. این‌ها قابلیت‌های زبان متن نیستند و نباید به این بخش افزوده شوند. Runtime تابع فقط set و update محدود را اجرا می‌کند و JavaScript دلخواه را نمی‌پذیرد.
+
+==================================================
 ==================================================
 ۳۴. English Edition: CXP and XOXE CXP Complete Learning Guide
 ==================================================
@@ -1706,30 +1736,59 @@ The latest successful CORE GitHub Actions run for commit 1bd04d5d3e9a5d972b48f41
 9. Build the landing headline and product-card examples.
 10. Read the limitations before relying on any behavior in production.
 
-32.20. Experimental feature-boundary test results
+32.20. Newly implemented official capabilities
 
-Eight additional tests were added to tests/core.test.js to verify the current behavior of designed but unofficial features:
+The current XOXE CXP runtime now supports the following features:
 
-1. Animation timelines and keyframes do not compile into executable animations.
-2. Custom multi-segment SVG paths are not interpreted; curve still generates the fixed quadratic path.
-3. Character start/end attributes do not select a range in the base text.
-4. Word declarations do not search for and replace matching occurrences in the base value; they emit independent fragments.
-5. Input declarations are compiler metadata and do not create browser input or form elements.
-6. State changes through set/update do not automatically re-render the previously compiled HTML.
-7. if, for, while, return and arbitrary JavaScript are rejected by the restricted function runtime with XOXE_UNSUPPORTED_STATEMENT.
-8. rotateX, rotateY, perspective and depth generate CSS effects, not actual 3D mesh geometry.
+1. Animation timelines and keyframes:
+<timeline name="fade" duration="1.5s" timing="ease-in-out" iterations="2">
+  <keyframe at="0%" opacity="0" />
+  <keyframe at="100%" opacity="1" />
+</timeline>
+<text animation="fade">
+  value = "AXT CORE"
+</text>
+A timeline requires a unique name, a valid positive duration, a supported timing mode, and at least two unique keyframe percentages from 0% through 100%. The compiler emits CSS @keyframes and animation declarations. Iterations accepts a positive integer or infinite.
 
-Important: some unknown structures, including timeline blocks and path or range attributes, may be silently ignored rather than rejected. Do not rely on them in production. A future parser improvement should detect unsupported syntax and report explicit errors instead of silently ignoring it.
+2. Custom SVG paths:
+<text>
+  value = "AXT"
+  path = "M 10 105 C 80 0 300 0 410 105"
+</text>
+The path property accepts validated SVG path data and renders text with SVG textPath. Unsafe markup/CSS and unsupported path characters are rejected.
 
-Test result:
-- 8 new boundary probes
-- 65 automated tests total
-- 65 passed
-- 0 failed
-- Successful GitHub Actions run for commit 036372e74c4c96d020d25946c406c049e49cf67e
+3. Character ranges:
+<text>
+  value = "ABCDE"
+  <char start="1" end="4" color="red" />
+</text>
+Indexes are zero-based and end-exclusive, so BCD receives the style. Ranges must remain within the source string and cannot overlap. Indexing uses JavaScript UTF-16 code units, not necessarily user-perceived grapheme clusters.
 
-These tests confirm that the listed features are not implemented in the current engine. They do not activate or make those features official.
+4. Word matching and replacement:
+<text>
+  value = "AXT makes AXT"
+  <word value="AXT" color="#08FFC8" weight="900" />
+</text>
+Every standalone occurrence is styled. Word boundaries treat letters, numbers and underscore as word characters. Matching is case-sensitive.
 
+5. Browser input controls:
+<input name="headline" type="text" value="AXT" />
+<input name="enabled" type="boolean" value="true" />
+<text bind="headline">
+  value = "AXT"
+</text>
+Text, number and boolean declarations compile into HTML controls. compileXOXE returns browserScript separately. The host must execute browserScript once in the page to update matching bound text nodes and dispatch xoxe:change events. It is generated, restricted compiler code, not user-provided arbitrary JavaScript.
+
+6. State re-rendering:
+runXOXE exposes render(). After set/update changes state, the html getter returns freshly compiled output and the state getter returns current values. Bind a text node using bind="name" and value = "$name".
+
+7. 3D geometry boundary:
+rotateX, rotateY, perspective and depth remain CSS visual effects. Actual 3D mesh geometry is not part of this text engine and must not be confused with CSS transforms.
+
+Conditionals and loops:
+if, for, while and general-purpose loops are intentionally excluded from XOXE CXP. They are not text capabilities and must not be added to this section. The restricted function runtime only supports set and update and does not execute arbitrary JavaScript.
+
+==================================================
 ==================================================
 End of the English edition.
 AXT CORE
