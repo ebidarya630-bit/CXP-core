@@ -58,9 +58,9 @@ The statement `import xoxe cxp` enables the extension. It is not a COXTEX conten
 
 ## Current XOXE CXP capabilities
 
-The current CORE implementation includes typography, spacing and box properties, colors and CSS gradients, visual material treatments, 2D/3D CSS transforms, perspective and depth shadows, SVG path-based curved text, word/character style declarations, approved local font loading, input declarations, restricted functions with `set` and `update`, validation, and HTML/SVG output generation.
+The current CORE implementation includes typography, spacing and box properties, colors and CSS gradients, visual material treatments, 2D/3D CSS transforms, perspective and depth shadows, custom SVG paths, animation timelines and keyframes, whole-word matching, character-range styling, approved local font loading, generated browser input controls, browserScript input wiring, state re-rendering, restricted functions with `set` and `update`, validation, and HTML/SVG output generation.
 
-These features are implemented as an initial text-design engine. CSS transforms are visual 3D effects, not a real 3D mesh; material names are CSS treatments, not physical simulations. Character-range editing, arbitrary curve paths, animation, and a complete nested style tree are not implemented.
+These features are implemented as a text-design engine. CSS transforms are visual 3D effects, not a real 3D mesh; material names are CSS treatments, not physical simulations. General-purpose conditionals, loops and arbitrary JavaScript are intentionally excluded because they are not text capabilities.
 
 ## Local font files
 
@@ -83,7 +83,7 @@ Supported file formats: `.woff2`, `.woff`, `.ttf`, and `.otf`. Use the alias in 
 
 The CORE repository runs automated regression tests for the implemented CXP and XOXE behavior. The current pass/fail result must be read from the latest GitHub Actions run; this document does not freeze a historical test count.
 
-The tests cover the current compiler/runtime behavior, including COXTEX resolution, typography, spacing, gradients, materials, transforms, curved text, font loading, validation, inputs, and restricted functions. Automated tests of generated markup do not replace visual browser testing.
+The latest successful CORE GitHub Actions run passed 65 automated tests with 0 failures (commit `9a05b2e83b5d7e26cbaa61496055bb265958997a`). Coverage includes COXTEX resolution, typography, spacing, gradients, materials, transforms, SVG paths, animation timelines, word matching, character ranges, font loading, browser controls, state re-rendering, validation, and restricted functions. Automated tests of generated markup do not replace visual browser testing.
 
 ## Further documentation
 
