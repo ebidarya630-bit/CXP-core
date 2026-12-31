@@ -1116,7 +1116,7 @@ AXT CORE
 b6d441a2d3aa528c2406eb910afe8d40bf6f779b
 
 نتیجه همان اجرا:
-۵۶ آزمون موفق
+۵۷ آزمون موفق
 ۰ آزمون ناموفق
 
 موضوع‌های پوشش‌داده‌شده در آزمون‌ها:
@@ -1667,7 +1667,7 @@ Not implemented:
 
 32.18. Testing status
 
-The latest successful CORE GitHub Actions run for commit b6d441a2d3aa528c2406eb910afe8d40bf6f779b passed 56 automated tests with 0 failures. The tests cover the implemented CXP and XOXE behavior, including the documented style properties, materials, transforms, curves, fonts, inputs, functions and validation boundaries. Automated tests verify program behavior and generated markup; they do not prove identical visual rendering in every browser, operating system or device. Browser-level visual testing must be performed separately.
+The latest successful CORE GitHub Actions run for commit 1bd04d5d3e9a5d972b48f41f3a5e7b2f65221ecb passed 57 automated tests with 0 failures. The tests cover the implemented CXP and XOXE behavior, including the documented style properties, materials, transforms, curves, fonts, inputs, functions and validation boundaries. Automated tests verify program behavior and generated markup; they do not prove identical visual rendering in every browser, operating system or device. Browser-level visual testing must be performed separately.
 
 32.19. Learning sequence
 
