@@ -131,14 +131,7 @@ XOXE CXP زبان برنامه‌نویسی عمومی برای همه کاره�
 ۷. فعال‌کردن و مشخص‌کردن مالکیت XOXE
 ==================================================
 
-برای فعال‌کردن موتور در CORE:
-
-<core>
-  import xoxe cxp
-  import heading txt
-</core>
-
-برای معرفی بلوک XOXE متعلق به CXP از تگ‌های یکسان استفاده می‌شود:
+XOXE CXP در فایل اصلی CORE فعال نمی‌شود. میزبان برنامه آن را از بسته مستقل CXP-core فراخوانی می‌کند. برای معرفی بلوک XOXE متعلق به CXP از تگ‌های یکسان استفاده می‌شود:
 
 <xoxe>
   section = cxp
@@ -730,7 +723,6 @@ project/
 محتوای axtcore.xtcr:
 
 <core>
-  import xoxe cxp
   import heading
 </core>
 
@@ -1395,18 +1387,11 @@ Expanded regression testing exposed a scoping issue: declarations inside a text 
 
 32.1. What is CXP?
 
-CXP is the named-text content system in the AXT CORE ecosystem. It lets an author store text in a COXTEX entry and import that content by its declared public name. Plain CXP content does not require styling code.
+CXP is AXT's advanced text-file system for creating, organizing, resolving, processing and presenting professional text content.
 
 COXTEX is the storage and exchange format. Every entry is physically stored in a file named txt.xtcr. Its first non-empty, non-comment line declares the public name.
 
-XOXE CXP is the optional text-processing and text-rendering engine. CORE enables it with:
-
-<core>
-  import xoxe cxp
-  import heading txt
-</core>
-
-The statement "import xoxe cxp" enables the extension. It is not a request to load a COXTEX entry named "xoxe cxp".
+XOXE CXP is the advanced text-processing and text-rendering engine. It is owned by the independent CXP-core package. CORE does not enable it and the CORE entry file must not contain import xoxe cxp. The host resolves COXTEX entries through CXP-core and passes content to XOXE when compilation is needed.
 
 32.2. COXTEX entry format
 
@@ -1712,7 +1697,7 @@ The CXP-core has its own GitHub Actions test workflow. Check the latest CXP-core
 
 1. Understand CXP, COXTEX and public content names.
 2. Create a basic txt.xtcr entry and import it from CORE.
-3. Enable XOXE CXP with import xoxe cxp.
+3. Use the independent CXP-core package to compile XOXE CXP blocks. Do not add an XOXE import to the CORE entry file.
 4. Practice typography, alignment, direction and spacing.
 5. Practice gradients, material treatments and shadows.
 6. Practice transforms, perspective and curved text.
@@ -1747,7 +1732,7 @@ The path property accepts validated SVG path data and renders text with SVG text
   value = "ABCDE"
   <char start="1" end="4" color="red" />
 </text>
-Indexes are zero-based and end-exclusive, so BCD receives the style. Ranges must remain within the source string and cannot overlap. Indexing uses JavaScript UTF-16 code units, not necessarily user-perceived grapheme clusters.
+Indexes are zero-based and end-exclusive, so BCD receives the style. Ranges are measured in grapheme clusters, not UTF-16 code units. Joined emoji and base letters with combining marks are treated as one selectable character.
 
 4. Word matching and replacement:
 <text>
