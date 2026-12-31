@@ -1762,3 +1762,101 @@ if, for, while and general-purpose loops are intentionally excluded from XOXE CX
 ==================================================
 End of the English edition.
 AXT CORE
+
+
+==================================================
+۳۳. هندسه سه‌بعدی واقعی متن
+==================================================
+
+XOXE CXP اکنون می‌تواند متن را به هندسه سه‌بعدی واقعی تبدیل کند. این قابلیت فقط چرخاندن یک نوشته دوبعدی با CSS نیست. موتور با کمک Three.js از شکل حروف، هندسه ExtrudeGeometry می‌سازد و برای متن عمق و لبه پخ‌خورده ایجاد می‌کند.
+
+نمونه:
+
+<xoxe>
+  section = cxp
+  <mesh
+    id="axt-logo"
+    text="AXT"
+    font="axt-display"
+    size="1.4"
+    depth="0.32"
+    bevel="0.035"
+    material="metal"
+    color="#08FFC8"
+    roughness="0.22"
+    metalness="0.95"
+    rotation="0, -12, 0"
+  />
+</xoxe>
+
+ویژگی‌ها:
+- text یا value: نوشته‌ای که باید به هندسه تبدیل شود.
+- font: نام فونت سه‌بعدی بارگذاری‌شده توسط میزبان.
+- size: اندازه نوشته.
+- depth: ضخامت واقعی هندسه.
+- bevel: اندازه پخ لبه‌ها.
+- bevel-segments: تعداد بخش‌های پخ.
+- curve-segments: دقت منحنی‌های حروف.
+- steps: تعداد گام‌های اکسترود.
+- position: موقعیت سه‌بعدی x,y,z.
+- rotation: چرخش حول محورهای x,y,z برحسب درجه.
+- scale: مقیاس سه‌بعدی در سه محور.
+- cast-shadow و receive-shadow: کنترل سایه‌افکنی و دریافت سایه.
+
+خروجی compileXOXE شامل آرایه meshes است. این آرایه توصیف‌های اعتبارسنجی‌شده هندسه را نگه می‌دارد. ساخت هندسه واقعی در زمان اجرا با createXOXE3D انجام می‌شود.
+
+==================================================
+۳۴. متریال‌های مبتنی بر رندر فیزیکی PBR
+==================================================
+
+XOXE CXP به‌جای افکت‌های متنی CSS، برای هندسه سه‌بعدی از MeshPhysicalMaterial در Three.js استفاده می‌کند. این متریال‌ها با نورپردازی سه‌بعدی واکنش دارند.
+
+متریال‌های آماده:
+- standard: سطح استاندارد.
+- metal: فلز با metalness بالا و زبری قابل تنظیم.
+- glass: شیشه با transmission، ضخامت و IOR.
+- stone: سنگ با زبری بالا.
+- wood: چوب با سطح مات‌تر.
+- ceramic: سرامیک با clearcoat.
+- fabric: پارچه با sheen و زبری بالا.
+- liquid: سطح شفاف با transmission و IOR نزدیک به آب.
+
+پارامترهای مهم:
+- roughness: زبری سطح از صفر تا یک.
+- metalness: میزان فلزی‌بودن از صفر تا یک.
+- transmission: عبور نور از سطح.
+- thickness: ضخامت نوری متریال شفاف.
+- ior: ضریب شکست نور.
+- clearcoat: لایه پوششی براق.
+- sheen: درخشش ویژه سطوح پارچه‌ای.
+
+برای بازتاب‌های باکیفیت شیشه و مایع، میزبان بهتر است environment map فراهم کند. امکان تزریق texture mapهای رنگ، نرمال، زبری، فلزی، انسداد محیطی، جابه‌جایی و محیط نیز وجود دارد.
+
+توجه: PBR یعنی رندر مبتنی بر مدل فیزیکی نور و سطح. این قابلیت شبیه‌سازی فیزیکی تغییر شکل، شکست یا جریان مایع نیست.
+
+==================================================
+۳۵. اتصال موتور سه‌بعدی به میزبان
+==================================================
+
+CXP-core وابستگی اجباری به Three.js ندارد. میزبان، Three.js و فونت سه‌بعدی را بارگذاری می‌کند و آن‌ها را به API می‌دهد.
+
+نمونه:
+
+import { compileXOXE, createXOXE3D, mountXOXE3D } from "@axt/cxp-core";
+import * as THREE from "three";
+
+const compiled = compileXOXE(source);
+const descriptor = compiled.meshes[0];
+
+// loadedFont یک Font بارگذاری‌شده با FontLoader است.
+const object3D = createXOXE3D(THREE, loadedFont, descriptor);
+
+// برای نمایش مستقیم در یک عنصر صفحه:
+const mounted = mountXOXE3D(container, THREE, loadedFont, descriptor);
+
+// هنگام حذف صفحه یا کامپوننت:
+mounted.dispose();
+
+createXOXE3D هندسه و متریال را می‌سازد و یک Group سه‌بعدی برمی‌گرداند. mountXOXE3D یک صحنه WebGL نورپردازی‌شده می‌سازد، اندازه ظرف را دنبال می‌کند و برای آزادسازی منابع dispose ارائه می‌دهد.
+
+میزبان مسئول بارگذاری Three.js، فونت، تکسچرها و تنظیمات محیط رندر است.
