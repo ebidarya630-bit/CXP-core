@@ -62,7 +62,7 @@ Inside an XOXE block, import a font file from the project's allowed asset root a
 
 Supported file formats: `.woff2`, `.woff`, `.ttf`, and `.otf`. Use the alias in the `font` property. Paths are project-relative and must remain inside asset roots explicitly allowed by the host. Remote font downloads are not supported by this design.
 
-See [XOXE-CXP.md](docs/XOXE-CXP.md) for the full initial language design. The current CORE integration recognizes the opt-in switch; a complete XOXE parser, font-asset resolver, validator, and visual renderer are not yet implemented.
+See [XOXE-CXP.md](docs/XOXE-CXP.md) for the current engine scope, syntax, implemented capabilities, and remaining work. The initial compiler/runtime and rendering subset are implemented in the AXT CORE repository.
 
 ## Resolution rules
 
