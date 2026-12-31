@@ -367,3 +367,27 @@ test("character ranges count grapheme clusters, including joined emoji and combi
     </text>
   </xoxe>`), { code: "XOXE_INVALID_RANGE" });
 });
+
+test("nested style trees inherit parent styles and allow child overrides", () => {
+  const html = renderXOXEText(`<xoxe>
+    section = cxp
+    <text>
+      value = "Build the future with AXT"
+      <style color="#08FFC8" weight="700">
+        Build the
+        <style color="#ffffff" weight="900">future</style>
+        with AXT
+      </style>
+    </text>
+  </xoxe>`);
+  assert.match(html, /color:#08FFC8/);
+  assert.match(html, /font-weight:700/);
+  assert.match(html, /color:#ffffff/);
+  assert.match(html, /font-weight:900/);
+  assert.throws(() => renderXOXEText(`<xoxe>
+    section = cxp
+    <text>value = "AXT"
+      <style color="red">AXT
+    </text>
+  </xoxe>`), { code: "XOXE_INVALID_STYLE_TREE" });
+});
