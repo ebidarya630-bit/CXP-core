@@ -74,3 +74,43 @@ CSS transforms, perspective, and depth shadows provide visual 3D effects. They a
 ## 9. Versioning
 
 Breaking changes to COXTEX naming, comment handling, resolution behavior, or XOXE syntax require a major version change.
+
+
+## 10. 3D text mesh declarations
+
+A section may declare one or more self-closing `<mesh />` elements inside its `<xoxe>` block. Supported attributes:
+
+- `id`: unique mesh identifier within the selected section.
+- `text` or `value`: non-empty text, maximum 2000 characters.
+- `font`: host-provided Three.js Font alias.
+- `size`, `depth`, `bevel`, `bevel-segments`, `curve-segments`, `steps`.
+- `material`, `color`, `roughness`, `metalness`.
+- `position`, `rotation`, `scale`: three comma-separated numeric components. Rotation is in degrees.
+
+Example:
+
+```text
+<xoxe>
+  section = cxp
+  <mesh id="logo" text="AXT" font="axt-display" size="1.2" depth="0.3" bevel="0.03" material="metal" color="#08FFC8" />
+</xoxe>
+```
+
+`compileXOXE` returns validated mesh descriptors in `meshes`. It does not create WebGL objects during compilation.
+
+## 11. 3D runtime and PBR materials
+
+The host injects a compatible Three.js namespace and a loaded Three.js Font:
+
+```js
+import { compileXOXE, createXOXE3D, mountXOXE3D } from "@axt/cxp-core";
+const compiled = compileXOXE(source);
+const descriptor = compiled.meshes[0];
+const object = createXOXE3D(THREE, loadedFont, descriptor);
+const mounted = mountXOXE3D(container, THREE, loadedFont, descriptor);
+mounted.dispose();
+```
+
+The runtime builds actual extruded glyph geometry with bevel options and centers it. It applies `MeshPhysicalMaterial` with these presets: standard, metal, glass, stone, wood, ceramic, fabric and liquid. Roughness, metalness, transmission, thickness, IOR, clearcoat and sheen are physical-rendering parameters. Optional map textures can be injected by the host.
+
+This is physically based rendering, not a physical simulation of matter. It does not simulate deformation, fluid dynamics, fractures or material forces. The host remains responsible for loading Three.js, fonts and texture maps, selecting an environment map, and choosing a compatible WebGL renderer configuration.
